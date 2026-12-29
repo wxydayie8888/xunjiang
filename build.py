@@ -101,6 +101,16 @@ def compile_home(data):
     return template
 
 def normalize(page):
+    # Keep the original public source hash check before any presentation changes.
+    # If the source already contains this mobile layout, verify it instead of inserting it twice.
+    for end,markup in (
+        ('</head>', '<style id="card-mobile29">\n'+(ROOT/'src/story-phone.css').read_text(encoding='utf8')+'</style>\n'),
+        ('</body>', '<script>\n'+(ROOT/'src/story-phone.js').read_text(encoding='utf8')+'</script>\n'),
+    ):
+        require(page.count(end)==1,'Unexpected story markup')
+        if markup not in page:
+            page=page.replace(end,markup+end)
+    require(page.count('id="card-mobile29"')==1 and page.count("dialog.id='card-image29'")==1,'Check mobile story integration')
     return page.replace('href="/gongjiang/','href="https://soulmap.games/gongjiang/')
 
 def build(dest,source):

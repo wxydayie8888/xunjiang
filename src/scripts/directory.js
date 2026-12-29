@@ -52,7 +52,9 @@ const artsIndex=[
 function artInfo(p){return artsIndex.find(a=>a[0]===p.category)||artsIndex[8]}
 function emblem(p){return '<svg class="emblem" aria-hidden="true" viewBox="0 0 100 100"><path d="'+artInfo(p)[1]+'" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function shortcuts(p){return [p.province+(p.city||''),p.province+p.name,p.province+p.category,p.province+(p.craft||''),p.city+(p.craft||''),p.category==='陶瓷烧造'?'制瓷 瓷器':p.category==='纺织服饰'?'纺织 服装':'',p.craft?.includes('编织')?'编织':''].join('|')}
-function splitQuery(q){
+@@INCLUDE:lookup.js@@
+
+function literalQuery(q){
  let out=[]
  for(let word of q.toLowerCase().trim().split(/\s+/)){
   word=word.replace(/^(广西壮族自治区|宁夏回族自治区|新疆维吾尔自治区|内蒙古自治区|西藏自治区)/,a=>a.startsWith('内蒙古')?'内蒙古':a.slice(0,2))
@@ -129,7 +131,7 @@ function go(data,replace=false,scroll=false){
   }
  }
  if(card.open)card.close()
- if(!replace)history.replaceState({...history.state,returnY26:scrollY},'')
+ if(!replace){phoneReader.record();history.replaceState({...history.state,returnY26:scrollY},'')}
  const before={...s};Object.assign(s,data);if(s.view!=='book')s.tier=''
  if(!('n' in data)&&!('slide' in data)&&!('person' in data)&&!('about' in data))s.n=1
  if(before.p!==s.p||before.c!==s.c||s.view!==before.view||data.b||'q' in data)resetZoom()
@@ -151,7 +153,7 @@ function filter(ignore=[]){
  return P.filter(p=>(s.view!=='book'||!s.tier||ignore.includes('tier')||fileLevel(p)===s.tier)&&(s.view!=='saved'||fav.includes(p.id))&&
   (s.b==='全部'||s.b===p.batch||ignore.includes('b'))&&(!s.cat||p.category===s.cat||ignore.includes('cat'))&&
   (!s.p||p.province===s.p||ignore.includes('p'))&&(!s.c||p.city===s.c||ignore.includes('c'))&&
-  (!s.d||p.county===s.d||ignore.includes('d'))&&q.every(w=>p.index.includes(simplify(w))))
+  (!s.d||p.county===s.d||ignore.includes('d'))&&acceptsQuery(p)&&q.every(w=>p.index.includes(simplify(w))))
 }
 function option(v,t,cur){return '<option value="'+esc(v)+'" '+(cur===v?'selected':'')+'>'+esc(t)+'</option>'}
 function select(k,title,values,blank=''){
@@ -162,7 +164,9 @@ function count(ps){
  return '<div class="stats"><strong>'+ps.length+'</strong> 份档案　'+(s.p&&!city?'':('<strong>'+(s.p?city:a)+'</strong> '+(s.p?'个市区':'个省级地区')+'　'))+'<strong>'+c+'</strong> 个技艺门类</div>'
 }
 function row(p,full=false){
- return '<button class="row '+(p.paint?'water':'')+'" data-person="'+p.id+'"><span class="pic">'+(p.art?'<img loading="lazy" src="'+esc(p.avatar||p.art)+'" alt="AI 插画">':p.photo?'<img loading="lazy" src="'+esc(p.photo.src)+'" alt="'+esc(p.name)+'资料照">':emblem(p))+'</span><span class="txt"><strong>'+esc(p.name)+'</strong>'+(full?'<small>'+esc(p.craft||p.category)+'</small><small>'+esc([p.province,p.city,fileLabel(p)].filter(Boolean).join(' · '))+'</small>':'<small>'+esc(p.province+' · '+(p.craft||p.category)+(p.batch==='第一批'?'':' · '+p.label))+'</small>')+'</span>'+icon(fav.includes(p.id)?'save':'next')+'</button>'
+ const face=p.id==='xb228a37a4'?'zhou':''
+ const profilePic=face?'<img class="pocket-portrait-image" loading="lazy" src="people28/'+face+'-hero-s.webp" alt="人物插画">':''
+ return '<button class="row '+(p.paint?'water':'')+'" data-person="'+p.id+'"><span class="pic'+(profilePic?' pocket-portrait':'')+'">'+(profilePic|| (p.art?'<img loading="lazy" src="'+esc(p.avatar||p.art)+'" alt="AI 插画">':p.photo?'<img loading="lazy" src="'+esc(p.photo.src)+'" alt="'+esc(p.name)+'资料照">':emblem(p)))+'</span><span class="txt"><strong>'+esc(p.name)+'</strong>'+(full?'<small>'+esc(p.craft||p.category)+'</small><small>'+esc([p.province,p.city,fileLabel(p)].filter(Boolean).join(' · '))+'</small>':'<small>'+esc(p.province+' · '+(p.craft||p.category)+(p.batch==='第一批'?'':' · '+p.label))+'</small>')+'</span>'+icon(fav.includes(p.id)?'save':'next')+'</button>'
 }
 function empty(){
  return '<div class="empty">'+(s.view==='saved'&&!fav.length?'<p>打开人物档案，点击收藏，<br>就能在这里找到这位老师。</p><button class="action" data-view="map">去看地图</button>':'<p>'+(s.tier?'原名录暂未收录符合条件的档案。':'当前范围没有匹配档案')+'</p>'+(s.tier?'<a href="https://soulmap.games/gongjiang/">补充工匠资料 ↗</a>':'')+'<button class="soft" data-act="all">在全部档案中查找</button> <button class="link" data-act="reset">清空筛选</button>')+'</div>'
@@ -324,6 +328,7 @@ function render(){
  }
  enhanceView()
  refine26()
+ phoneReader.setup()
  if(s.person||s.about)popup()
 }
 function sizeCanvas(el,w,h,ratio){
@@ -567,7 +572,7 @@ function click(e){
  if(act==='search'){
   go({...defaults,view:'book',b:'全部'},false,true)
   if(!Works&&queued29){const run=queued29;queued29=()=>{run();$('#q')?.focus({preventScroll:true})};return}
-  $('#q')?.focus({preventScroll:true});if(narrow26.matches)$('#q')?.scrollIntoView({block:'center'});return
+  $('#q')?.focus({preventScroll:true});if($('#q'))phoneReader.reveal($('#q'));return
  }
  if(act==='places'){showPlaces();return}
  if(act==='categories'){categories();return}
@@ -590,12 +595,16 @@ function click(e){
   else go({view,n:1})
   return
  }
- if(page){go({n:s.n+Number(page)},false,true);return}
+ if(page){
+  go({n:s.n+Number(page)},false,true)
+  if(narrow26.matches)$('#matches26')?.scrollIntoView({block:'start'})
+  return
+ }
  if(z){zoom=Number(z)?Math.max(1,Math.min(4,zoom+Number(z)*.55)):1;draw();return}
  if(slide!==undefined){flip(Number(slide));return}
  if(act==='home')go({...defaults},false,true)
  if(act==='reset')go({...defaults,view:s.view,b:'全部'})
- if(act==='all')go({...defaults,q:s.p||s.cat||s.b!=='全部'||s.view==='saved'?s.q:'',view:'book'})
+ if(act==='all')go({...defaults,q:s.p||s.cat||s.b!=='全部'||s.tier||s.view==='saved'?s.q:'',view:'book'})
  if(act==='about')Guide.pause()
  if(act==='about')go({about:'1',person:''})
  if(act==='close'){if(s.person||s.about)close();else dialog.close()}
@@ -672,7 +681,7 @@ document.addEventListener('keydown',e=>{
   if(dialog.open){const btn=$(delta<0?'.print-switch button:first-child':'.print-switch button:last-child');if(btn){e.preventDefault();btn.click()}}
   else if(model?.country&&model.deck.length>1){e.preventDefault();flip(s.slide+delta)}
  }
- if(e.key==='Enter'&&e.target.id==='q')e.target.blur()
+ if(e.key==='Enter'&&e.target.id==='q'&&!e.isComposing&&e.keyCode!==229)e.target.blur()
  if(e.key==='Escape'&&!dialog.open&&s.view==='works'&&s.work){go({work:'',n:s.n},false,true);return}
  if(e.key==='Escape'&&!dialog.open&&(s.view!=='map'||s.p)){
   if(s.view!=='map')go({...defaults})
@@ -1385,9 +1394,23 @@ function linkProfile(p){
   portraitPage.className='make-card'
   portraitPage.innerHTML=icon('images')+' 个人主页与插画名片 '+icon('arrow')
   const lead=dialog.querySelector('.wk-profile')||top
-  lead.before(portraitPage)
+  portraitPage.classList.add('pocket-original')
+  const paths=document.createElement('div')
+  paths.className='pocket-direct'
+  const full=portraitPage.cloneNode(false),cardLink=portraitPage.cloneNode(false)
+  full.removeAttribute('class');cardLink.removeAttribute('class')
+  full.innerHTML='看完整主页 '+icon('arrow')
+  cardLink.href+='#card'
+  cardLink.innerHTML=icon('images')+' 存名片'
+  paths.append(full,cardLink)
+  lead.before(paths,portraitPage)
  }
  top.insertAdjacentHTML('beforebegin','<button data-act="calling" class="make-card">'+icon('images')+' 制作个人名片 '+icon('arrow')+'</button>')
+ const caller=dialog.querySelector('button[data-act=calling]')
+ if(caller&&dialog.querySelector('.pocket-direct')){
+  caller.classList.add('pocket-generic')
+  caller.innerHTML=icon('images')+' 另做图鉴卡 '+icon('arrow')
+ }
  const idx=lessons.findIndex(l=>l.id===p.id)
  if(idx>-1){
   const slot=dialog.querySelector('.mp-rule')||top
@@ -1409,7 +1432,7 @@ function linkProfile(p){
 function emptyHints26(book,items){
   if(items.length===0&&s.q){
    let close=P.filter(p=>[...simplify(s.q)].filter(c=>p.name.includes(c)).length>=Math.max(1,simplify(s.q).length-1)).slice(0,4)
-   const all=filter(['b','cat','p','c','d'])
+   const all=filter(['b','cat','p','c','d','tier'])
    const space=book.querySelector('.empty')
    if(all.length&&s.view==='book')space.querySelector('[data-act=all]').textContent='在全国查看 '+all.length+' 份匹配档案'
    else if(s.view==='book'){
@@ -1685,6 +1708,7 @@ document.addEventListener('touchend',e=>{
  }
 },{passive:true})
 
+@@INCLUDE:phone.js@@
 let queued29=null
 const early29=directGame29()
 if(early29){

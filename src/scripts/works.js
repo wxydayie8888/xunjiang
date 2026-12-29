@@ -105,7 +105,7 @@ Works=(()=>{
   return all.filter(w=>{
    const p=person(w)
    return (!s.p||s.p===p.province)&&(!s.c||s.c===p.city)&&(!s.d||s.d===p.county)&&(!s.cat||s.cat===cat(w))&&(s.b==='全部'||s.b===p.batch)&&
-    (!s.author||s.author===w.pid)&&(!named||norm(p.name)===norm(s.q))&&matches(w,q)&&(!s.pick||(s.pick==='saved'?kept.has(w.id):s.pick==='photo'?w.photos?.length&&!w.context:s.pick==='site'?w.context:s.pick==='press'?w.press?.kind==='作品图':s.pick==='process'?w.press&&w.press.kind!=='作品图':s.pick==='source'?w.url||w.press:s.pick==='named'?w.title.startsWith('《')&&!['参演剧目','演奏曲目'].includes(w.kind)&&w.title.endsWith('》')&&!w.title.includes('题材'):true))
+    (!s.author||s.author===w.pid)&&(!named||norm(p.name)===norm(s.q))&&acceptsQuery(p)&&matches(w,q)&&(!s.pick||(s.pick==='saved'?kept.has(w.id):s.pick==='photo'?w.photos?.length&&!w.context:s.pick==='site'?w.context:s.pick==='press'?w.press?.kind==='作品图':s.pick==='process'?w.press&&w.press.kind!=='作品图':s.pick==='source'?w.url||w.press:s.pick==='named'?w.title.startsWith('《')&&!['参演剧目','演奏曲目'].includes(w.kind)&&w.title.endsWith('》')&&!w.title.includes('题材'):true))
   })
  }
  const img=(i,small=false)=>{
@@ -132,7 +132,7 @@ Works=(()=>{
   const q=splitQuery(s.q)
   return studio.filter(w=>{
    const p=person(w),text=norm([p.name,p.province,p.city,p.county,cat(w),craft(w),...p.tags,...w.items.map(i=>i.caption),keywords(p)].join('|'))
-   return (!s.p||s.p===p.province)&&(!s.c||s.c===p.city)&&(!s.d||s.d===p.county)&&(!s.cat||s.cat===cat(w))&&(s.b==='全部'||s.b===p.batch)&&q.every(t=>text.includes(norm(t)))
+   return (!s.p||s.p===p.province)&&(!s.c||s.c===p.city)&&(!s.d||s.d===p.county)&&(!s.cat||s.cat===cat(w))&&(s.b==='全部'||s.b===p.batch)&&acceptsQuery(p)&&q.every(t=>text.includes(norm(t)))
   })
  }
  function sceneStrip(p){
@@ -412,7 +412,7 @@ Works=(()=>{
   const w=series(p).find(o=>o.photos?.length&&!o.license&&!o.context&&!o.items)
   return w?{url:img(w.photos[0]),name:labelName(w),id:w.id,kind:kind(w)}:null
  }
- return {keywords,render:renderPage,profile,click,decorate,arrangeBook,preview26}
+ return {keywords,titles:p=>series(p).map(w=>w.title),render:renderPage,profile,click,decorate,arrangeBook,preview26}
 })()
 
 P.forEach(p=>p.index=simplify(searchable(p)))

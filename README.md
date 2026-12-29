@@ -9,6 +9,12 @@
 - [周美玲 · 吉林长春](https://wxydayie8888.github.io/xunjiang/p/xb228a37a4/)　看钩针花的正反面，找一找花瓣是怎样立起来的。
 - [谭素娟 · 广西环江](https://wxydayie8888.github.io/xunjiang/p/x19893daf3/)　从帽心的五角星出发，沿着竹篾看黑黄相间的纹样。
 
+### 在手机上找老师、存名片
+
+点底栏的「找老师」，试试[河池竹编](https://wxydayie8888.github.io/xunjiang/#view=book&q=%E6%B2%B3%E6%B1%A0%E7%AB%B9%E7%BC%96)或[长春钩针](https://wxydayie8888.github.io/xunjiang/#view=book&q=%E9%95%BF%E6%98%A5%E9%92%A9%E9%92%88)。搜索会先按原词查找。找不到时，会尝试拆开地区与手艺，并在结果上方标明拆分方式。在「找老师」和「代表作」之间切换时，可以接着看刚才的列表。
+
+打开周美玲或谭素娟老师的简介，选「看完整主页」了解作品与经历，或点「存名片」。轻点名片可全屏看原图，长按保存后转发。若浏览器不显示保存菜单，可选「单独打开原图」或「下载名片」。
+
 ### 我是乡村工匠
 
 [填写或补充资料](https://soulmap.games/gongjiang/)　·　[查进度和领名片](https://soulmap.games/gongjiang/#pickup)

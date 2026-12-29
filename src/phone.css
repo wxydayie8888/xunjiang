@@ -1,0 +1,126 @@
+/* Handheld reading edition. Desktop keeps the full navigation and filters. */
+#pocket-nav,.pocket-narrow,.pocket-results,.pocket-lookup,.find26 [data-erase],.pocket-direct{display:none}
+.pocket-wide{font-style:normal}
+@media(max-width:840px){
+ html.pocket-ready{--p-b:calc(61px + env(safe-area-inset-bottom,0px));--p-inset:max(4.8vw,env(safe-area-inset-left,0px));scroll-padding:64px 0 calc(14px + var(--p-b));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ html.pocket-ready body{padding-bottom:var(--p-b);min-height:100svh}
+ html.pocket-ready body>header{position:relative;top:auto;display:flex;align-items:center;gap:0;justify-content:space-between;width:100%;height:auto;min-height:54px;margin:0;padding:calc(4px + env(safe-area-inset-top,0px)) max(5vw,env(safe-area-inset-right,0px)) 5px var(--p-inset);grid-template:none;background:transparent}
+ html.pocket-ready body>header .brand{width:auto;min-height:44px;position:static;padding:0;margin:0;flex:none}
+ html.pocket-ready body>header .brand .craft-logo{width:clamp(122px,42vw,206px);height:auto;max-width:none}
+ html.pocket-ready body>header .join24,html.pocket-ready body>header #nav button:not([data-view=plan],[data-view=guide]),html.pocket-ready .pocket-wide{display:none!important}
+ html.pocket-ready .pocket-narrow{display:inline;font-style:normal}
+ html.pocket-ready body>header #nav{display:flex;gap:clamp(12px,4.2vw,28px);justify-content:flex-end;position:static;width:auto;height:auto;margin:0;padding:0;background:none}
+ html.pocket-ready body>header #nav button:is([data-view=guide],[data-view=plan]){display:flex;align-items:center;justify-content:center;margin:0;padding:0;width:auto;height:auto;min-height:44px;font-size:clamp(14px,3.85vw,16px);letter-spacing:0}
+ html.pocket-ready body>header #nav svg{display:none}
+ #pocket-nav{z-index:130;position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(64px,1.14fr);align-items:stretch;inset:auto 0 0;padding:0 max(5px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(5px,env(safe-area-inset-left,0px));border-top:1px solid #eed29446;background:#0c2d29;box-shadow:0 -5px 24px #031c192e;line-height:1;isolation:isolate}
+ #pocket-nav :is(button,a){position:relative;min-width:0;min-height:60px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#e4e7dc;font:500 clamp(13px,3.4vw,15px)/1.2 system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;border:none;padding:4px 0;touch-action:manipulation;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+ #pocket-nav svg{width:22px;height:22px;stroke:currentColor;color:inherit;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+ #pocket-nav button svg,.nation .metrics button.pocket-lookup svg{fill:currentColor;stroke:none}
+ #pocket-nav [aria-current]{color:#ffcf89;font-weight:700}
+ #pocket-nav [aria-current]:before{content:"";display:block;position:absolute;top:-1px;border-radius:0 0 6px 6px;width:29px;height:3px;background:currentColor}
+ #pocket-nav .pocket-card {background:#a74628;color:#fff6dc;border-radius:15px 3px;margin:5px 3px 5px 2px;min-height:50px;gap:1px}
+ #pocket-nav :is(button,a):active{background:#fff3ce21}
+ #pocket-nav :focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+ body.pocket-typing #pocket-nav,body:has(dialog[open]) #pocket-nav{visibility:hidden;pointer-events:none}
+ .pocket-ready #toast{bottom:calc(var(--p-b) + 14px);max-width:92vw}
+ html.pocket-ready .nation .headline{padding-block:0;margin-block:12px 4px}
+ html.pocket-ready .nation .headline h1{font-size:clamp(27px,8.2vw,39px);line-height:1.18}
+ html.pocket-ready .nation .headline .metrics{display:flex;align-items:center;width:100%;height:44px;gap:7px;margin:3px 0 0;justify-content:flex-start}
+ .nation .metrics button.pocket-lookup{display:inline-flex;margin-left:auto;gap:6px;align-items:center;justify-content:center;min-height:44px;padding:0 0 0 6px;min-width:63px;flex:none;color:var(--gold);font:600 15px/1.2 var(--serif)}
+ .metrics .pocket-lookup svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none}
+ html.pocket-ready .nation .headline .craft-actions{margin-block:1px 2px}
+ html.pocket-ready .nation .headline .craft-actions .play28{min-height:44px}
+ html.pocket-ready .nation .tools button,html.pocket-ready .deeper .tools button{min-width:44px;min-height:44px}
+ html.pocket-ready body>.imprint{height:auto;padding:10px var(--p-inset) 12px;gap:0 18px;display:flex;align-items:center;flex-wrap:wrap;justify-content:center}
+ html.pocket-ready body>.imprint :is(a,button){font-size:14px;line-height:1.45;display:flex;align-items:center;min-height:44px}
+ html.pocket-ready :is(button,summary,input,select,textarea,a){touch-action:manipulation}
+ html.pocket-ready :is(.book,.wk-main,.read,.wk-story){overflow-wrap:anywhere}
+ html.pocket-ready #app .book{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:20px}
+ html.pocket-ready #app .book>.booknote,html.pocket-ready #app .book>.entry28,html.pocket-ready #app :is(.book,.wk-main)>a.xj-live{order:4;margin-top:8px;align-self:stretch}
+ html.pocket-ready #app .book>.booknote{font-size:14px;line-height:1.65;padding-block:12px 3px}
+ html.pocket-ready #app .book>.entry28{display:none}
+ html.pocket-ready #app .book .booknote .link{flex:none}
+ html.pocket-ready #app .book #matches26{min-width:0}
+ html.pocket-ready #app .book .grid .row{padding-block:12px;min-height:91px}
+ html.pocket-ready #app .book .row .txt small{font-size:clamp(14px,3.6vw,16px);white-space:normal;word-break:normal;overflow:visible;line-height:1.55}
+ html.pocket-ready #app .book .row .txt small:first-of-type{font-size:clamp(15px,4vw,17px)}
+ html.pocket-ready #app .ed-front{height:clamp(138px,37vw,200px);min-height:0;margin-bottom:0}
+ html.pocket-ready #app .ed-front .ed-intro{padding-top:15px}
+ html.pocket-ready #app .ed-front .ed-intro h1{font-size:clamp(26px,7.4vw,39px)}
+ html.pocket-ready #app .ed-front .ed-brief{white-space:nowrap;max-width:none;letter-spacing:0;margin-top:8px;font-size:clamp(12px,3.4vw,15px)}
+ html.pocket-ready #app .ed-front .ed-turn{bottom:1px}
+ html.pocket-ready #app .ed-front .ed-art img{object-position:50% 44%}
+ html.pocket-ready #app :is(.pocket-query,.pocket-active)>.ed-front,html.pocket-ready #app .pocket-query>.wk-banner{display:none}
+ html.pocket-ready #app .book.ed-compact .head>div:not(.find26){display:none}
+ html.pocket-ready #app .book.ed-compact .head:before,html.pocket-ready #app .book.ed-compact .head:after{display:none}
+ html.pocket-ready #app :is(.book,.book.ed-compact) .head,html.pocket-ready #app .wk-main .wk-tools{box-sizing:border-box;position:sticky;z-index:12;top:0;padding:calc(6px + env(safe-area-inset-top,0px)) var(--margin) 6px;min-height:auto;height:auto;width:auto;isolation:isolate;background:#173b34;margin:0 calc(-1 * var(--margin));display:block;border:0}
+ html.pocket-ready #app .find26{width:100%;min-width:0;display:flex;align-items:center;gap:0;padding:0 3px 0 12px;margin:0;border:1px solid #efdbab6b;background:#092a268c;border-radius:12px 3px;min-height:48px}
+ html.pocket-ready #app .find26:focus-within{border-color:#f5c87f;box-shadow:0 0 0 1px #f5c87f66}
+ html.pocket-ready #app .find26 :is(.query,.wk-search){flex:1 1 auto;min-width:0;gap:7px;margin:0;height:46px;border:0;padding:0}
+ html.pocket-ready #app .find26 :is(#q,#wq){width:100%;min-width:0;max-width:none;background:transparent;padding:0 2px;font:400 16px/1.4 system-ui,sans-serif;letter-spacing:0;min-height:44px;outline:none;border:0;border-radius:0}
+ html.pocket-ready #app .find26 input::placeholder{font-size:clamp(13px,3.75vw,16px);color:#d9e6d9;opacity:.88;letter-spacing:0}
+ html.pocket-ready #app .find26 input::-webkit-search-cancel-button{-webkit-appearance:none}
+ html.pocket-ready #app .find26 #filter26{min-width:68px;min-height:46px;padding:0 6px;gap:5px;font-size:15px;flex:none;border:0}
+ html.pocket-ready #app .find26 [data-erase]:not([hidden]){display:flex;align-items:center;justify-content:center;width:44px;min-height:46px;flex:none;padding:0}
+ #app .find26 [data-erase] svg{width:20px;height:20px}
+ html.pocket-ready #app .pocket-results:not([hidden]){display:block;margin:7px 0 3px;color:#f3cb90;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+ html.pocket-ready #app .pocket-query .pocket-title{display:none}
+ html.pocket-ready #app .pocket-query .examples [data-random]{display:none}
+ html.pocket-ready #app .pocket-query .examples:not(:has(.wk-bridge)){display:none}
+ html.pocket-ready #app .pocket-query .examples{height:auto}
+ html.pocket-ready #app .pocket-query .wk-bridge{min-height:44px;margin:0}
+ html.pocket-ready #app .wk-tools+div.pocket-results{margin-bottom:0}
+ html.pocket-ready #app .wk-main .wk-look button{min-height:44px}
+ html.pocket-ready #app .wk-line :is(button,.wk-link){min-height:44px}
+ html.pocket-ready #app .book .pocket-portrait{overflow:hidden;border-radius:50%}
+ html.pocket-ready .book .pic .pocket-portrait-image{display:block;object-fit:cover;object-position:68% 35%;width:100%;height:100%}
+ html.pocket-ready #app .pocket-query .wk-bridge:not(.examples .wk-bridge){margin-top:0}
+ html.pocket-ready #app .wk-main .wk-tools~a.xj-live{margin-top:20px}
+ html.pocket-ready #app .wk-main .wk-tools~#wk-results{min-height:0}
+ html.pocket-ready .book .pocket-choices{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0;gap:10px}
+ html.pocket-ready .pocket-choices button{min-height:44px;font-size:15px;color:var(--gold);padding:4px 13px;border:1px solid #d9bf874d;border-radius:23px}
+ html.pocket-ready .panel .tag,html.pocket-ready .panel .trail button{min-height:44px}
+ html.pocket-ready .panel .trail button{padding-inline:6px}
+ html.pocket-ready .panel .trail button:first-child{margin-left:-6px}
+ html.pocket-ready #app .pocket-title{display:block;margin:16px 0 10px;font:600 25px/1.4 var(--serif);color:var(--silk)}
+ html.pocket-ready #app .pocket-title small{font:400 14px system-ui;margin-left:14px;color:var(--muted)}
+ html.pocket-ready .book .visits,html.pocket-ready #app .visited{margin-block:10px}
+ html.pocket-ready #detail .wk-profile>div:first-child> :is(a,button),html.pocket-ready #detail .wk-profile>button,html.pocket-ready #detail .profile-links :is(a,button),html.pocket-ready #detail .bio .bar button,html.pocket-ready #detail .mp-actions button{min-height:44px}
+ html.pocket-ready #detail h1[tabindex="-1"]:focus{outline:none}
+ html.pocket-ready #detail button.close{width:46px;height:46px}
+ html.pocket-ready #detail .pocket-direct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-block:12px 15px}
+ html.pocket-ready #detail .pocket-direct a{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:3px 16px;padding:9px 12px;min-height:48px;text-align:center;font:600 16px/1.4 var(--serif);text-decoration:none}
+ html.pocket-ready #detail .pocket-direct a:first-child{color:#12352e;background:#eec889}
+ html.pocket-ready #detail .pocket-direct a:last-child{border:1px solid #dfc2948c;color:#ffdfaa}
+ html.pocket-ready #detail .pocket-direct a svg{width:17px;height:17px}
+ html.pocket-ready #detail .pocket-original{display:none}
+ html.pocket-ready #detail .make-card.pocket-generic{font-size:14px;min-height:44px;background:transparent;border:1px solid var(--line);color:#e8ddc6}
+ html.pocket-ready #sheet26 :is(select,input){font-size:16px}
+ html.pocket-ready :is(#wk-zoom,#sheet26,#detail,#slip){overscroll-behavior:contain}
+ html.pocket-ready :is(#sheet26,#detail,#wk-zoom) [data-act=close],html.pocket-ready #detail :is(.mp-back,.mp-menu button,.mp-top button){min-height:44px}
+ html.pocket-ready:has(dialog[open]){overflow:hidden}
+ html.pocket-ready #app .wk-main .wk-top :is(a,button){min-height:44px}
+ html.pocket-ready body[data-pocket=lens]{padding-bottom:0}
+ body[data-pocket=lens] #pocket-nav{display:none}
+}
+.pocket-title{display:none}
+@media (max-width:359px){
+ html.pocket-ready body>header .brand .craft-logo{width:39.5vw}
+ html.pocket-ready body>header #nav{gap:12px}
+ html.pocket-ready #app .find26 :is(.query,.wk-search){gap:4px}
+ html.pocket-ready #app .find26 #filter26{min-width:58px;padding:0 4px}
+ html.pocket-ready #app .find26{padding-left:8px}
+ html.pocket-ready .nation .headline .metrics{gap:5px}
+ html.pocket-ready #app .ed-front .ed-brief{font-size:12px}
+ html.pocket-ready #app .book .row .pic{width:55px;height:55px;min-width:55px}
+ html.pocket-ready #app .book .row{gap:10px}
+ #pocket-nav{grid-template-columns:repeat(4,minmax(0,1fr)) 64px}
+}
+@media(max-width:840px) and (orientation:landscape) and (max-height:505px){
+ html.pocket-ready{--p-b:calc(46px + env(safe-area-inset-bottom,0px))}
+ #pocket-nav :is(a,button){min-height:45px;gap:6px;flex-direction:row;font-size:14px}
+ #pocket-nav .pocket-card{min-height:37px;margin:4px 0}
+ #pocket-nav svg{width:19px;height:19px}
+ html.pocket-ready body>header .brand .craft-logo{width:165px}
+}
+@media(prefers-reduced-motion:reduce){html.pocket-ready{scroll-behavior:auto}.pocket-ready #app .ed-front *{transition:none!important;animation:none!important}}

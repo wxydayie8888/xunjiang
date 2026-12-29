@@ -1,0 +1,67 @@
+/* Genuine image nodes remain available for WeChat's long-press menu. */
+#card-image29{border:0;position:fixed;inset:0;margin:auto;width:100vw;max-width:100%;height:100%;height:100dvh;max-height:100dvh;padding:0;background:#0c1e21;color:#fff9ed;overscroll-behavior:contain}
+#card-image29::backdrop{background:#0c1e21}
+#card-image29[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#card-image29 .image-head29,#card-image29 .image-foot29{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px))}
+#card-image29 .image-head29{padding-top:calc(4px + env(safe-area-inset-top,0px));font:600 16px/1.4 var(--serif)}
+#card-image29 .image-foot29{padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));font:400 14px/1.5 system-ui}
+#card-image29 :is(button,a){display:flex;align-items:center;min-height:44px;justify-content:center;color:#ffdb98;font:500 15px/1.2 system-ui;min-width:52px;white-space:nowrap}
+#card-image29 button{background:#ffffff12;border:1px solid #ffffff44;border-radius:6px;min-width:72px}
+#card-image29 .image-main29{display:flex;align-items:center;justify-content:center;min-height:0;overflow:auto;position:relative}
+#card-image29 img{width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;object-fit:contain;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;touch-action:pan-y pan-x pinch-zoom}
+#card-image29 .image-note29{text-align:center;color:#ffe4b7;font-size:16px;line-height:1.65;padding-inline:16px}
+html:has(#card-image29[open]){overflow:hidden}
+.pocket-zoom29,.pocket-route29{display:none}
+@media(max-width:790px){
+ :root{scroll-padding-top:calc(61px + env(safe-area-inset-top,0px))}
+ .top .top-in{min-height:calc(55px + env(safe-area-inset-top,0px));height:auto;padding:calc(5px + env(safe-area-inset-top,0px)) var(--margin) 5px;gap:9px}
+ body .jump{padding-top:env(safe-area-inset-top,0px);background:#fcf9f1}
+ body .jump>div{height:54px;gap:2px}
+ body .jump a,body .jump .cardjump{min-height:44px;font-size:clamp(14px,3.96vw,16px)}
+ body .jump a[aria-current]:not(.cardjump):after{bottom:-5px}
+ body .jump .cardjump{border-radius:12px 3px}
+ body .name .rank{position:relative}
+ body .name .rank:before{content:"";position:absolute;inset:0 -9px}
+ body .top-share{min-width:92px;justify-content:end}
+ body .share{padding:24px 0 34px}
+ body .cardhead h2{font-size:clamp(22px,6.2vw,30px);margin:9px 0}
+ body .cardhead p{font-size:15px;line-height:1.6;text-align:left}
+ body .print{margin:14px auto 0}
+ body .print img{width:min(82vw,346px);width:min(82vw,346px,max(215px,calc((100svh - 310px) * 0.6667)));-webkit-user-select:auto;-webkit-touch-callout:default;cursor:zoom-in;touch-action:pan-x pan-y pinch-zoom}
+ body .print figcaption{margin-top:10px;font-size:13px}
+ body .share-tools{padding-top:12px}
+ body .share-tools .btns .button{min-height:46px}
+ body .share-tools .plain-card{font-size:15px;min-height:44px}
+ body .pocket-zoom29{display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--red);min-height:44px;width:100%;line-height:1.4}
+ .enhanced-card29 .share-tools .plain-card{display:none}
+ .pocket-route29{margin-top:14px;display:flex;justify-content:center;gap:6px 17px;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:7px}
+ .pocket-route29 a{display:flex;align-items:center;min-height:46px;font-size:15px;color:var(--deep)}
+ body .toast{bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 8px))}
+ body .sources summary,body .sources li a,body .choices button,body .zoomhead [data-dismiss],body footer a{min-height:44px}
+ body footer .shell{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ body #viewer .zoomhead{padding-top:max(4px,env(safe-area-inset-top,0px))}
+ body .zoomfoot{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ html.inspecting{overscroll-behavior:none}
+}
+@media(max-width:365px){
+ body .jump .cardjump .ico{display:none}
+ body .jump>div{padding-inline:2.5%}
+ body .share-tools .btns{gap:7px}
+ body .share-tools .btns .button{padding-inline:8px;font-size:15px}
+ body .share{padding-top:18px}
+ body .cardhead .eyebrow{font-size:13px}
+ body .cardhead h2{margin:7px 0}
+ body .print img{width:min(78vw,236px)}
+}
+/* Existing wide composition is retained if the phone is turned sideways. */
+@media(min-width:791px) and (max-width:960px) and (pointer:coarse){
+ body .pocket-zoom29{display:flex;align-items:center;justify-content:center;color:var(--red);font-size:16px;width:100%;min-height:48px}
+ body .print img{-webkit-touch-callout:default;-webkit-user-select:auto;touch-action:pan-x pan-y pinch-zoom}
+ .enhanced-card29 .share-tools .plain-card{display:none}
+}
+@media(max-width:960px) and (orientation:landscape) and (max-height:480px){
+ body .jump>div{height:46px}
+ #card-image29[open]{grid-template-columns:1fr auto;grid-template-rows:1fr 1fr}
+ #card-image29 .image-main29{grid-row:1/3;grid-column:1}
+ #card-image29 .image-head29,#card-image29 .image-foot29{flex-direction:column;align-items:stretch;justify-content:center;text-align:center;grid-column:2}
+}
