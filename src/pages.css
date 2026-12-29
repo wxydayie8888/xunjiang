@@ -1,0 +1,4 @@
+.xj-live {display:inline-flex;align-items:center;min-height:44px;line-height:1.6;margin:.25rem 0;padding:.2rem .7rem .2rem 0;font-size:15px;text-underline-offset:.35em;color:inherit}
+.xj-live:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+body>.imprint {flex-wrap:wrap}
+@media(max-width:420px){body>.imprint .hq-join{display:inline-flex;align-items:center;min-height:34px}}

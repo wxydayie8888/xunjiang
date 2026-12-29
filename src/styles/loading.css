@@ -1,0 +1,16 @@
+
+.nation .headline .craft-actions{display:flex;align-items:center;gap:clamp(12px,1.32vw,24px);margin-top:clamp(4px,1vh,14px);white-space:nowrap;font-size:clamp(14px,1.04vw,18px)}
+.nation .headline .craft-actions :is(.craft-quiz,.play28){display:inline-flex;position:static;align-items:center;justify-content:center;min-height:44px;pointer-events:auto;margin:0;gap:.5em;font:700 1em/1.25 var(--serif);letter-spacing:.04em;text-decoration:none}
+.nation .headline .craft-quiz{background:var(--gold);color:var(--pine);border-radius:23px 3px;padding:0 1.03em}
+.nation .headline .craft-quiz svg{width:1.13em;height:1.13em}
+.nation .headline .craft-quiz:is(:hover,:focus-visible){background:var(--silk)}
+.nation .headline .craft-actions .play28:before{display:none}
+.nation .headline .craft-actions .play28:hover{color:var(--silk)}
+.nation .headline .craft-actions :focus-visible{outline:2px solid var(--silk);outline-offset:3px}
+@media(max-width:840px){
+ .nation .headline .craft-actions{margin:1px 0 6px;gap:1.5em;font-size:clamp(14px,3.9vw,17px)}
+}
+@media(min-width:841px) and (max-height:690px){
+ .nation .headline .craft-actions{margin-top:0}
+ .nation .headline .metrics{margin-top:1vh}
+}

@@ -1,0 +1,111 @@
+
+body header a.join24{gap:0;letter-spacing:.02em}
+.join24 i{font-style:normal}.join24 span{margin-left:5px}
+a.entry28{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;font-size:15px}
+.scene .headline button.play28{pointer-events:auto;min-height:44px;color:var(--gold);font-weight:bold}
+.study:has(#hGame){padding-top:16px;--ochre:var(--gold);max-width:1420px}
+#hStatus,.hNumber{color:var(--mist);font-size:13px;font-family:Georgia,var(--serif);letter-spacing:.05em}
+.study:has(#hGame) .classlist{padding:9px 0 0}
+.study:has(#hGame) .classlist button{min-height:48px;flex-direction:row;align-items:center;justify-content:center;padding:4px 0 9px}
+.classlist .isMade .hNumber{font-size:0}.classlist .isMade .hNumber:after{content:'✓';font-size:14px;color:var(--gold)}
+.hGame{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(360px,1fr);gap:clamp(32px,5vw,90px);position:relative;align-items:center;margin:2vh 0 4vh;isolation:isolate}
+.hPlate{position:relative;min-width:0}
+.hPlate:before{content:"";position:absolute;inset:-6% -8% 0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 42%,#507a5e80 0%,#264f4245 50%,transparent 69%)}
+#hBoard{display:block;width:100%;height:auto;aspect-ratio:360/244;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;overflow:visible;filter:drop-shadow(0 9px 8px #041b1e62)}
+#hBoard:active{cursor:grabbing}.h2 #hBoard,.h0 #hBoard:has([data-slot]),#hBoard.made28{touch-action:pan-y;cursor:default}
+#hBoard [data-weft]:focus-visible{stroke:#fff2a5;stroke-width:3}
+@keyframes bloom28{0%{transform:scale(.97)}40%{transform:scale(1.03);filter:drop-shadow(0 0 20px #fff3ae60)}100%{transform:scale(1)}}
+.bloom28{animation:bloom28 .68s ease}
+.hGame :focus-visible{outline:2px solid #ffdf92;outline-offset:2px}
+.hPalette,.hPalette>div,#hModes,#hTools,.hParts,.hAfter{display:flex;align-items:center}
+.hPalette,.hAfter{justify-content:space-between}
+.hGame button,.hGame a,.hFilm button{min-height:44px;font-size:15px;color:var(--mist);text-decoration:none}
+.hPalette button{padding:0 10px;font-size:14px}.hPalette>div:first-child{align-items:center}
+.hPalette button[disabled]{opacity:.5}.hPalette button[aria-pressed=true],#hModes button[aria-pressed=true],.hAfter a,.hGame button:not(:disabled):hover,.hFilm button{color:var(--gold)}
+#hColors button:before{content:"";display:inline-block;background:var(--gold);margin-right:6px;width:8px;height:8px;border-radius:50%;opacity:.3}
+#hColors button[aria-pressed=true]:before{opacity:1;outline:1px solid currentColor;outline-offset:3px}
+.hAfter{font-size:14px;color:var(--mist);margin-top:20px;border-top:1px dashed var(--line)}
+.hAfter a{display:inline-flex;align-items:center;color:var(--gold);font-size:14px}
+#hModes{gap:22px;margin-bottom:12px}
+#hModes button{font-size:14px;position:relative}
+#hModes button[aria-pressed=true]:after{content:'';background:var(--gold);width:100%;height:2px;position:absolute;bottom:2px;left:0}
+.hGame #hTitle{font:600 clamp(30px,3vw,50px)/1.4 var(--serif);color:var(--silk);letter-spacing:.04em;margin:0 0 .35em}
+#hHow{margin:0;line-height:1.78;color:var(--silk);font-size:clamp(16px,1.3vw,21px)}
+#hTip{margin:12px 0;color:var(--gold);font-size:15px;line-height:1.6;min-height:1.6em}
+#hTools{gap:8px;flex-wrap:wrap}
+#hTools button{color:var(--silk);min-width:48px;min-height:48px;padding:0 12px;font-size:16px;border-bottom:1px solid #e7d5ad80}
+#hTools .hPrimary{background:var(--gold);color:var(--pine);border:0;border-radius:25px 3px;min-width:100px;font-weight:650;padding-inline:22px}
+#hTools .hPrimary:hover{background:#ffdaa0}
+#hTools button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#hTools .hParts{gap:0}#hTools .hParts button{min-width:44px;padding:0 9px}
+#hObserve{scroll-margin-top:95px;border-top:1px dashed var(--line);padding-top:28px;background:none}
+#hObserve .lesson-copy{padding-top:0}
+#hObserve h2{font:600 clamp(23px,2vw,33px)/1.45 var(--serif);margin:8px 0}
+#hObserve .hDIY{line-height:1.8;margin:15px 0;color:var(--mist);font-size:16px}
+.hDIY b{color:var(--gold);margin-right:10px}
+.hFilm{border-top:1px dashed var(--line);padding-top:14px;color:var(--mist);font-size:15px;line-height:1.65}
+.hFilm a{display:block;color:var(--gold);font:600 19px/1.6 var(--serif);padding:8px 0;text-decoration:none}
+.hFilm button{font-size:14px}
+@media(max-width:1240px){.join24 i{display:none}body header a.join24{padding-inline:10px;font-size:14px}}
+@media(min-width:841px) and (max-width:1060px){body header a.join24 span{display:none}.hGame{gap:25px;grid-template-columns:1.1fr 1fr}}
+@media(max-width:840px){
+ body header,body.mapping header{--up26:106px}
+ body header a.join24{padding:0;font-size:14px}
+ body header a.join24 span{display:none}
+ .study:has(#hGame){padding-top:4px}
+ .study:has(#hGame) .classlist{gap:2px;padding:0}
+ .study:has(#hGame) .classlist button{font-size:16px;gap:4px;min-height:44px;padding:0}
+ .study:has(#hGame) .studyline strong{font-size:20px}
+ .study:has(#hGame) .studyline button{min-height:44px}
+ .hNumber{display:none}.isMade .hNumber{display:inline}
+ .hGame{display:block;margin:4px 0 20px}
+ .hPlate{max-width:488px;margin:auto}
+ .hPalette button{font-size:13px;padding:0 6px}
+ #hModes{gap:20px;margin:0;border-top:1px dashed var(--line)}
+ .hGame #hTitle{font-size:25px;margin:0 0 3px}
+ #hHow{line-height:1.6;font-size:16px}
+ #hTip{margin:6px 0 8px;font-size:14px}
+ #hTools{gap:6px}#hTools button{padding:0 9px;min-width:44px;font-size:15px}
+ #hTools .hPrimary{min-width:76px;padding-inline:15px}
+ .hAfter{margin-top:12px}
+ #hObserve{padding-top:0;scroll-margin-top:10px}
+ #hObserve .lesson-copy{padding:12px var(--margin)}
+ #hTools .hParts:has(button:nth-child(4)){width:100%;justify-content:space-around}
+}
+@media(max-width:370px){
+ body header,body.mapping header{--up26:90px}
+ body header a.join24{font-size:13px}
+ .hPalette button{padding-inline:4px}
+ #hTools{gap:4px}#hTools .hParts button{min-width:40px}
+ #hTools .hPrimary{min-width:70px;padding-inline:12px}
+ #hColors button:before{display:none}#hColors button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+}
+
+.hPlate:before{inset:-4% 0 0}
+#hAfterWin:not([hidden]){display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+#hAfterWin button{color:var(--gold);border-bottom:1px solid var(--line)}
+.hAlbum{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line)}
+.hAlbum button{min-height:48px;text-align:left;color:var(--gold);font-size:14px}
+.hAlbum button:first-child{flex:1;padding:6px 0;color:var(--silk);gap:14px;justify-content:start;font:600 18px/1.5 var(--serif)}
+.hAlbum span small{display:block;font:13px/1.5 sans-serif;color:var(--mist)}
+.hAlbum .woodmark{margin:8px 22px}
+#detail .hMini{width:84px;height:64px}
+@media(max-width:450px){
+ .hAlbum button:first-child{font-size:16px;gap:5px}
+ .hAlbum button:last-child{font-size:13px}
+ #detail .hMini{width:64px;height:54px}
+ .hAlbum .woodmark{margin:5px 13px}
+ .hAlbum span small{font-size:12px}
+ .hAlbum button:first-child>span:last-child{white-space:normal}
+}
+
+#detail .seal-page .close{background:var(--pine);color:var(--silk)}
+#detail .seal-page .inkbtn{background:var(--glaze);color:var(--silk);margin:12px 0}
+#detail .hAlbum button:first-child{display:flex;align-items:center;white-space:normal}
+#detail .hAlbum button:first-child span:last-child{flex:1}
+#detail .hAlbum button:last-child{flex-shrink:0}
+#detail .hAlbum .woodmark:not(.pressed){color:var(--mist)}
+#detail .seal-page{max-width:100%}
+#detail .seal-page h2{font-size:27px}
+@media(max-width:360px){#detail .hMini{width:50px}#detail .seal-page{padding:36px 4% 20px}}
+

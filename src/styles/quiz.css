@@ -1,0 +1,35 @@
+
+header a.join24{display:inline-flex;flex:none;min-height:42px;justify-content:center;gap:.45em;align-items:center;white-space:nowrap;color:#fff5d9;background:#9f3c21;outline:1px dashed #efb489;outline-offset:-4px;border-radius:4px;padding:0 1.15em;text-decoration:none;font-size:clamp(14px,1.18vw,21px);font-weight:600;letter-spacing:.035em}
+header a.join24:hover,header a.join24:focus-visible{background:#bc4a25;outline:2px solid #ffdaa5}
+@media(min-width:841px){
+ body header,body.mapping header{gap:1.4vw}
+ body header #nav{margin-left:auto;gap:clamp(10px,1.39vw,38px);font-size:clamp(14px,1.28vw,24px);letter-spacing:.03em}
+}
+@media(min-width:841px) and (max-width:1060px){
+ body header #nav{gap:1.05vw;letter-spacing:0}
+ header a.join24{padding-inline:11px;min-height:38px}
+ body header .brand .craft-logo{width:19vw}
+}
+@media(max-width:840px){
+ header a.join24{grid-column:2;grid-row:1;align-self:center;min-height:38px;font-size:14px;width:96px;padding:0;gap:.3em;letter-spacing:0}
+ body header #nav button[data-view=saved]{right:calc(var(--margin) + 139px)}
+ body header #nav button[data-act=search]{right:calc(var(--margin) + 101px)}
+ body header .brand .craft-logo{width:min(calc(100vw - var(--margin) * 2 - 183px),222px)}
+}
+@media(max-width:369px){
+ header a.join24{width:76px;font-size:13px}
+ header a.join24 span{display:none}
+ body header #nav button[data-view=saved]{right:calc(var(--margin) + 118px)}
+ body header #nav button[data-act=search]{right:calc(var(--margin) + 80px)}
+ body header .brand .craft-logo{width:calc(100vw - var(--margin) * 2 - 161px)}
+}
+#app .book .head .filter{flex-wrap:wrap;gap:5px 1.3vw}
+#app .book .grid .row .txt small{text-wrap:pretty}
+#app .book .filter select{min-width:110px;max-width:100%}
+#app .book select[data-key=tier].chosen{color:#973616;font-weight:600}
+@media(max-width:840px){
+ #app .book .filter,#app .book .filter:has(select[data-key=c]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+ #app .book .filter select{grid-column:auto;width:100%;min-width:0}
+ #app .book .filter .link{justify-self:start}
+}
+#app .book .empty a{color:#973616;display:block;margin:12px 0;text-underline-offset:.33em}
