@@ -22,7 +22,7 @@ def verify(site):
     require("const directoryURL=new URL('https://soulmap.games/xunjiang/')" in home,'share origin')
     require('/gongjiang/api/' not in home,'live APIs must use the live service')
     require('esc(label(p.batch))' not in home and home.count('esc(fileLabel(p))')>=2,'credential labels must use individual evidence')
-    n=0;js=0
+    n=0;js=0;previews=[0,0]
     for p in htmls:
         rel=p.relative_to(site).as_posix()
         text=p.read_text()
@@ -32,6 +32,12 @@ def verify(site):
             code=p.parent.name
             param='person' if rel.startswith('p/') else 'author' if code.startswith('x') else 'work'
             require(param+'='+code in text,'bad jump: '+rel)
+            require('《《' not in text and '》》' not in text,'duplicated title quotes: '+rel)
+            image=re.search(r'<meta property="og:image" content="https://soulmap.games/xunjiang/([^"]+)">',text)
+            require(image and (site/image[1]).is_file(),'preview image: '+rel)
+            if image[1]!='guide/hands.jpg':
+                require(param!='person' and image[1].startswith('works19/'),'unexpected photo: '+rel)
+                previews[int(param=='author')]+=1
             require('https://soulmap.games/xunjiang/'+rel.removesuffix('index.html') in text,'canonical: '+rel)
         else:
             for attrs,script in re.findall(r'<script([^>]*)>(.*?)</script>',text,re.S):
@@ -53,6 +59,8 @@ def verify(site):
         require(not f.is_symlink(),'symlink')
         if f.is_file():require(f.suffix in {'.html','.json','.woff2','.webp','.avif','.svg','.png','.jpg','.txt'} or f.name=='.nojekyll','unapproved file '+f.name)
     for p in (site/'regions261215').glob('*.json'):json.loads(p.read_text())
+    require(previews==[120,87],'Check work and collection preview coverage')
+    print('Verified 120 work photos and 87 collection preview photos.')
     print(f'Checked {len(htmls)} HTML files, {n} static links and {js} distinct script blocks.')
 if __name__=='__main__':verify(Path(sys.argv[1] if len(sys.argv)>1 else '_site'))
 

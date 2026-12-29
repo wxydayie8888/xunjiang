@@ -123,9 +123,19 @@ def build(dest,source):
         require(not f.exists(),'Duplicate route '+rel)
         f.parent.mkdir(parents=True,exist_ok=True)
         f.write_text(body,encoding='utf8')
+    # Preserve the official preview image choices, including works for which
+    # a documentary photo or a separately licensed image must not be reused.
+    previews={}
+    for key,w in works.items():
+        if w.get('photos') and not w.get('context') and not w.get('license'):
+            image='works19/p'+w['photos'][0]+'.webp'
+            require(image in pins and (dest/image).is_file(),'Unverified work preview')
+            previews[key]=image
+            previews.setdefault(w['pid'],image)
     def intro(rel,title,summary,fragment):
         target='../../#'+fragment
-        write(rel,redirect.substitute(title=html.escape(title),intro=html.escape(summary),
+        image=previews.get(rel.removeprefix('works/'),'guide/hands.jpg')
+        write(rel,redirect.substitute(title=html.escape(title),intro=html.escape(summary),image=HOST+image,
             href=html.escape(target),canonical=HOST+rel+'/',target=json.dumps(target)))
     for pid,p in people.items():
         require(re.fullmatch('x[0-9a-f]{9}',pid),'Invalid slug')
@@ -133,12 +143,12 @@ def build(dest,source):
         if pid in STORIES:
             write(rel,normalize(pages[rel+'/index.html']))
         else:
-            intro(rel,p['name']+' · '+(p['craft'] or p['category']),p['intro'],'person='+pid)
+            intro(rel,p['name']+' · '+(p['craft'] or p['category']),p['province']+' · '+p['label']+'　'+p['intro'],'person='+pid)
         if pid in authors:
             intro('works/'+pid,p['name']+'的作品集',p['intro'],'view=works&author='+pid)
     for wid,w in works.items():
         require(re.fullmatch(r'[a-z0-9]{4}-[a-z0-9]{7}',wid),'Invalid work slug')
-        intro('works/'+wid,'《'+w['title']+'》 · '+people[w['pid']]['name'],w['note'],'view=works&work='+wid)
+        intro('works/'+wid,w['title']+' · '+people[w['pid']]['name'],w['note'],'view=works&work='+wid)
     print('Built 472 profiles, 469 artist collections and 575 works.',flush=True)
 
 def main():
