@@ -249,7 +249,7 @@ Works=(()=>{
     <div class="wk-story">
      <div class="wk-kicker"><span>${esc(craft(w))}</span><small>${w.context?'参与项目 · 工程实景':esc(kind(w))}</small></div>
      <h1 tabindex="-1">${esc(w.title)}</h1>
-     <button class="wk-person" data-person="${p.id}"><span><small>${byline}</small> ${esc(p.name)}<small>${esc(region(w))} · ${esc(label(p.batch))}</small></span> <em>人物主页 ${icon('next')}</em></button>
+     <button class="wk-person" data-person="${p.id}"><span><small>${byline}</small> ${esc(p.name)}<small>${esc(region(w))} · ${esc(fileLabel(p))}</small></span> <em>人物主页 ${icon('next')}</em></button>
      <p>${esc(w.note)}</p>
      <div class="wk-credit">${w.context?'工程实景 · ' : ''}${esc(source)} ${w.source?esc(w.source):''}
       ${w.press?`<a class="wk-original" href="${esc(w.press.url)}" target="_blank" rel="noopener noreferrer"><strong>${w.press.kind==='作品图'?'原文看图':'看'+esc(w.press.kind)}　↗</strong><span>${esc(w.press.label)}</span><small>${esc(w.press.publisher||new URL(w.press.url).hostname)}${w.press.kind==='作品图'?'':' · 仅作工艺参考'}</small></a>`:''}
@@ -263,7 +263,7 @@ Works=(()=>{
  function album(p){
   const ws=series(p)
   return `<div class="wk-line wk-top"><button data-w-action="reset">${icon('previous')} 全部作品</button><button data-w-action="share">${icon('expand')} 分享作品集</button></div>
-   <div class="wk-album"><div><small>${esc(region(ws[0]))} · ${esc(label(p.batch))}</small><h1>${esc(p.name)}<span>作品集</span></h1><p>${esc(p.intro)}</p><button data-person="${p.id}">查看人物主页 ${icon('arrow')}</button></div>
+   <div class="wk-album"><div><small>${esc(region(ws[0]))} · ${esc(fileLabel(p))}</small><h1>${esc(p.name)}<span>作品集</span></h1><p>${esc(p.intro)}</p><button data-person="${p.id}">查看人物主页 ${icon('arrow')}</button></div>
    <div class="wk-swatch" aria-hidden="true" style="--swatch:var(--fx-${texture(ws[0])})"><span>${esc((p.category||'手艺').slice(0,4))}</span></div></div>
    <div class="wk-line"><span>${esc(p.craft||p.category)}　·　${ws.length} 条记录</span><a href="${personForm(p)}">补充作品 ↗</a></div>
    <div class="wk-grid wk-album-grid">${gridItems(ws)}</div>${sceneStrip(p)}`

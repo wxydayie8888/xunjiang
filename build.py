@@ -31,13 +31,22 @@ def verified_bytes(name,digest,source):
         content=file.read_bytes()
     else:
         path=name.removesuffix('index.html')
+        # A new transfer on every attempt avoids appending a partial response.
+        # Keep the TLS checks, the origin and the expected SHA pinned throughout.
         command=['curl','-q','--fail','--silent','--show-error','--proto','=https','--compressed',
-                 '--max-filesize','4000000','--connect-timeout','10','--max-time','35',
-                 '--retry','2','--retry-delay','2','--retry-max-time','65',HOST+path]
-        result=subprocess.run(command,capture_output=True,timeout=110)
+                 '--max-filesize','4000000','--connect-timeout','12','--max-time','42']
+        for attempt in range(5):
+            protocol=['--http1.1'] if attempt in (0,1,3) else []
+            result=subprocess.run(command+protocol+[HOST+path],capture_output=True,timeout=50)
+            if not result.returncode:
+                content=result.stdout
+                break
+            if result.returncode not in (5,6,7,16,18,28,35,52,55,56,92) and not (
+                     result.returncode==22 and re.search(rb'\b(?:429|50[0-9])\b',result.stderr)):
+                break
+            if attempt!=4:time.sleep(1.5*(2**attempt))
         if result.returncode:
             raise RuntimeError(f"Public asset unavailable ({result.returncode}) for {name}: "+result.stderr.decode(errors='replace')[:135])
-        content=result.stdout
     require(hashlib.sha256(content).hexdigest()==digest,'Public version changed for '+name)
     return content
 

@@ -145,7 +145,7 @@ const simplify=t=>t.toLowerCase().replace(/[·•・.．\s]/g,'')
 // Each item points back to a single roster ID. Image labels and formal titles stay distinct.
 let Works=null
 const searchable=p=>[Works.keywords(p),shortcuts(p),MasterPage.keywords(p.id),p.name,p.province,p.city,p.county,p.category,p.craft,p.paint?.craft,p.paint?.place,...p.tags,...(p.paint?.words||[]),p.name==='黄红缨'?'黄红樱':'',p.name==='陈银付'?'大丰瓷刻':'',p.name==='吴水根'?'苗族银饰锻制':''].join('|').toLowerCase()
-const label=b=>b==='第一批'?'第一批名师':b==='全部'?'全部档案':b
+const label=b=>b==='第一批'?'首批相关档案':b==='全部'?'全部档案':b
 function filter(ignore=[]){
  const q=splitQuery(s.q)
  return P.filter(p=>(s.view!=='book'||!s.tier||ignore.includes('tier')||fileLevel(p)===s.tier)&&(s.view!=='saved'||fav.includes(p.id))&&

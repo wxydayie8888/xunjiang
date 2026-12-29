@@ -21,6 +21,7 @@ def verify(site):
     require('@@INCLUDE:' not in home and 'https://soulmap.games/gongjiang/#pickup' in home,'pickup')
     require("const directoryURL=new URL('https://soulmap.games/xunjiang/')" in home,'share origin')
     require('/gongjiang/api/' not in home,'live APIs must use the live service')
+    require('esc(label(p.batch))' not in home and home.count('esc(fileLabel(p))')>=2,'credential labels must use individual evidence')
     n=0;js=0
     for p in htmls:
         rel=p.relative_to(site).as_posix()
