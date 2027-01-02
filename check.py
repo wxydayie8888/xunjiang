@@ -48,12 +48,21 @@ def verify(site):
     require(len(htmls)==1531,'unexpected page count: '+str(len(htmls)))
     require(not (site/'gongjiang').exists(),'intake belongs on the original server')
     home=(site/'index.html').read_text()
-    require('@@INCLUDE:' not in home and 'https://soulmap.games/gongjiang/#pickup' in home,'pickup')
-    require('atlas.html' in home and 'location.replace(' in home,'old route handoff')
     atlas=(site/'atlas.html').read_text()
     bundles=sorted((site/'at36').glob('*.js'))
-    require(len(bundles)==4 and all('at36/'+b.name in atlas for b in bundles),'atlas scripts')
+    expected={'at36/'+b.name for b in bundles}
+    def scripts(text):
+        return re.findall(r"""<script\b[^>]*\bsrc=["'](?:\./)?([^"']+)["']""",text)
+    order=scripts(atlas)
+    require(len(order)==4 and set(order)==expected and order==scripts(home),'atlas and homepage scripts')
+    require('@@INCLUDE:' not in home and '<nav id="nav"' in home and all(
+        'data-view="'+v+'"' in home for v in ('map','book','works','plan')),'homepage atlas navigation')
+    require('<main id="app">' in home and '<canvas class="quick27"' in home and
+            '全国乡村工匠地图' in home,'homepage map')
+    require('https://soulmap.games/gongjiang/api/editions' in home,'homepage public directory')
     data='\n'.join(b.read_text() for b in bundles)
+    require(re.search(r"""["'](?:(?:\.\.?/|/xunjiang/)|https://(?:wxydayie8888.github.io|soulmap.games)/xunjiang/)?en/""",home+'\n'+data),
+            'English edition link in atlas or project article')
     records=extract(data)
     require("const directoryURL=new URL('https://soulmap.games/xunjiang/')" in data,'share origin')
     require('esc(label(p.batch))' not in data and data.count('esc(fileLabel(p))')>=2,'credential labels must use individual evidence')

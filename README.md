@@ -2,7 +2,7 @@
 
 一顶花竹帽从哪里开始编？一片碎瓷怎么开成花？沿着地图找到手艺人，从一件作品读懂一门手艺。
 
-[寻匠中国](https://wxydayie8888.github.io/xunjiang/)　·　[English edition](https://wxydayie8888.github.io/xunjiang/en/)　·　[焕青计划](https://wxydayie8888.github.io/xunjiang/plan/)　·　[公益推荐官](https://wxydayie8888.github.io/xunjiang/plan/#voices)　·　[打开地图](https://wxydayie8888.github.io/xunjiang/atlas.html)　·　[查名录](https://wxydayie8888.github.io/xunjiang/#view=book)　·　[看作品](https://wxydayie8888.github.io/xunjiang/#view=works)　·　[动手学一课](https://wxydayie8888.github.io/xunjiang/k/1/)　·　[测手艺人格](https://wxydayie8888.github.io/xunjiang/quiz/)
+[寻匠中国](https://wxydayie8888.github.io/xunjiang/)　·　[English edition](https://wxydayie8888.github.io/xunjiang/en/)　·　[焕青计划](https://wxydayie8888.github.io/xunjiang/#view=plan)　·　[公益推荐官](https://wxydayie8888.github.io/xunjiang/#view=plan&chapter=voices)　·　[查名录](https://wxydayie8888.github.io/xunjiang/#view=book)　·　[看作品](https://wxydayie8888.github.io/xunjiang/#view=works)　·　[动手学一课](https://wxydayie8888.github.io/xunjiang/k/1/)　·　[测手艺人格](https://wxydayie8888.github.io/xunjiang/quiz/)
 
 ### 从两位老师开始
 
