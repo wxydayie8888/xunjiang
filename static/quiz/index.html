@@ -503,6 +503,23 @@ dialog::backdrop{background:#031212e6}
 @media(max-width:350px){.compare38 .action38{gap:0 9px}.compare38 .action38 button,.compare38 .action38 a{font-size:14px}.compare38 em{font-size:12px}.trail38::before{margin-right:5px}.controls{gap:15px}}
 
 </style>
+<style id="edition39">
+.stops39{display:flex;gap:5px 22px;align-items:center;flex-wrap:wrap;font:500 16px/1.5 var(--song);color:var(--rust);margin-top:11px}
+.stops39 a{display:inline-flex;min-height:44px;align-items:center;border-bottom:1px dotted #946c3f80}
+.stops39 a:focus-visible,.duetCaption button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.duetCaption .private39{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;color:var(--muted);font:400 14px/1.6 system-ui,sans-serif;margin:6px 0}
+.private39 button{min-height:44px;color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.duetCaption #reply38:not(:empty),.duetCaption #pairCopied:not(:empty){width:100%;color:var(--rust);margin:6px auto}
+@media(max-width:850px){
+ .stops39{order:2;justify-content:center;gap:4px 20px;margin-top:6px;font-size:15px}
+ .duetCaption .private39{justify-content:center;font-size:13px}
+ .duetCaption .private39 + #reply38 + #pairCopied + .join{margin-top:0}
+ .introSummary .friends38{margin-top:11px;padding-top:9px}
+ .introSummary .repeat38{order:4}
+ .introSummary .partner{order:5}
+}
+@media(max-width:365px){.stops39{font-size:14px;gap:4px 12px}.duetCaption .private39{gap:0 8px;font-size:12px}}
+</style>
 </head>
 <body>
 <header id="top"><a id="brand" aria-label="寻匠中国首页" href="../"><img src="../brand/mark.svg" width="162" height="32" alt="焕青计划·寻匠中国"></a><a id="map" href="../">看手艺地图 <span aria-hidden="true">↗</span></a></header>
@@ -846,10 +863,8 @@ dialog::backdrop{background:#031212e6}
           <p>${same.includes(i)?'一起':names[score(left).id]+' · 先行'}　${l.options[left[i]]}</p>
           ${same.includes(i)?'':`<p>${names[score(right).id]} · 赴约　${r.options[right[i]]}</p>`}</li>`
       }).join('')}</ol></details>
-      <div class="action38">${meeting?'':'<button data-action="reply">复制对照，回给朋友 ↗</button>'}
+      <div class="action38">${meeting?'':'<button type="button" data-scroll39>回到对照分享 ↑</button>'}
       <a href="#">从头逛灯会 ↗</a></div>
-      ${meeting?'':'<small>对照链接含双方八次选择。只想分享画，请复制上面的作品链接。</small>'}
-      <div id="reply38" role="status"></div>
     </section>`
   }
   // Find the shortest replay whose actual reachable outcomes differ.
@@ -871,6 +886,31 @@ dialog::backdrop{background:#031212e6}
     return `<div class="repeat38"><p>${note}保留前${smallNo(7-x.n)}幕，再走最后${smallNo(x.n-1)}幕，还有 ${x.size} 种别的结局。</p>
      <button data-action="fork" data-length="${x.n}">从第${smallNo(8-x.n)}幕改写结局 ${arrow}</button>
      ${earlier?'<button data-action="restore">回看上一次</button>':''}</div>`
+  }
+  function stops39(id) {
+    const t=types[id]
+    const [step,action]={
+      bamboo:[3,"编一道竹纹"],
+      clay:[5,"拉一只瓶子"],
+      print:[4,"套印一尾鱼"],
+      paper:[1,"试试嵌瓷拼花"],
+      thread:[2,"试试针编锁针"],
+      wood:[5,"试试拉坯塑形"]
+    }[id]
+    return '<nav class="stops39" aria-label="走近手艺人和动手体验"><a class="map39" href="'+site('#view=book&person='+t.personId)+'">地图上找'+t.person+' ↗</a><a class="try39" href="'+site('k/'+step+'/')+'">'+action+' →</a></nav>'
+  }
+  async function tell39(kind){
+    if(navigator.share){
+      const invitationText=kind==="reply"?response():invitation()
+      const index=invitationText.lastIndexOf(url)
+      if(index>=0){
+        try{
+          await navigator.share({title:"寻匠中国 · 手艺人格",text:invitationText.slice(0,index).trim(),url:invitationText.slice(index).trim()})
+          return
+        }catch(err){if(err.name==="AbortError")return}
+      }
+    }
+    return copy(false,kind)
   }
   function invitation(){
     return `灯会里，哪一幕我们会不约而同？来走八步，看两个人的选择，领双人海报。\n此链接含我在灯会里的八次选择。\n${url}#walk=${trail(answers)}`
@@ -934,8 +974,8 @@ dialog::backdrop{background:#031212e6}
           ${(walk||meeting)?'<button class="pairJump" data-action="seeMatch">两人哪几幕选得一样？ ↓</button>':''}
           <p class="duetStory">${story}</p>
           <div class="duetTools"><button class="save" data-action="pair">保存双人海报${arrow}</button>
-            <button class="copy" data-action="paircopy">复制作品链接</button></div>
-          <p class="faint">${prompt}</p>
+            ${walk?`<button id="return39" class="copy" data-action="reply">${navigator.share?'回传对照 ↗':'复制对照给朋友'}</button>`:'<button class="copy" data-action="paircopy">复制作品链接</button>'}</div>
+          ${walk?'<div class="private39"><span>对照含双方的八次选择</span><button data-action="paircopy">只复制画作链接</button></div><div id="reply38" role="status"></div>':`<p class="faint">${prompt}</p>`}
           <div id="pairCopied" role="status"></div>
           ${standalone?`<a class="join" href="#">我也来测手艺人格${arrow}</a>`:`<button class="join" data-action="mine">我是「${names[state.id]}」　看解读 ↓</button>`}
         </div>
@@ -1101,7 +1141,8 @@ dialog::backdrop{background:#031212e6}
          <div class="controls"><button class="save" data-action="poster">保存我的海报${arrow}</button><button class="copy" data-action="invite">复制邀请语</button></div>
          <p class="faint">朋友扫这张图答完八题，就能领到你们的双人海报。</p>
          <div id="copied" role="status"></div>
-         <div class="friends38"><button data-action="challenge">邀朋友走同一场灯会 ${arrow}</button><span class="minor">复制含八次选择的链接，朋友答完能对照两人的走法。只想分享类型，选「复制邀请语」。</span><div id="invite38" role="status"></div></div>
+         <div class="friends38"><button data-action="challenge">邀朋友走同一场灯会 ${arrow}</button><span class="minor">同游会带上八次选择。「复制邀请语」只带类型。</span><div id="invite38" role="status"></div></div>
+         ${stops39(id)}
          ${replay(answers)}
          ${sender?'':otherPerson(id)}
         </div>
@@ -1135,6 +1176,10 @@ dialog::backdrop{background:#031212e6}
     return `我在寻匠中国测出来是「${names[id]}」。${verses[id]}\n\n想知道咱俩能一起做出什么？来赶一场灯会，领咱俩的双人海报。\n${url}#${codes[id]}`
   }
   async function copy(pair=false,kind=''){
+    if(kind==='reply'||pair){
+      const other=$(kind==='reply'?'pairCopied':'reply38')
+      if(other)other.replaceChildren()
+    }
     const msg=$(kind==='reply'?'reply38':kind==='challenge'?'invite38':pair?'pairCopied':'copied')
     const text=kind==='reply'?response():kind==='challenge'?invitation():pair?workText(currentWork):inviteText()
     let ok=false
@@ -1233,6 +1278,12 @@ dialog::backdrop{background:#031212e6}
   $('close').onclick=close
   viewer.addEventListener('cancel',ev=>{ev.preventDefault();close()})
   app.addEventListener('click',ev=>{
+    if(ev.target.closest('[data-scroll39]')){
+      ev.preventDefault()
+      $('return39')?.focus({preventScroll:true})
+      $('return39')?.scrollIntoView({block:'center'})
+      return
+    }
     const btn=ev.target.closest('button')
     if(!btn||pending)return
     if(btn.hasAttribute('data-answer'))return choose(Number(btn.dataset.answer))
@@ -1240,8 +1291,8 @@ dialog::backdrop{background:#031212e6}
       case 'go': index=answers.length; if(index===8)finish();else ask();break
       case 'back': if(index===0)start(true);else{index--;ask()}break
       case 'again': earlier=null;answers=[];index=0;keep();ask();break
-      case 'challenge':copy(false,'challenge');break
-      case 'reply':copy(false,'reply');break
+      case 'challenge':tell39('challenge');break
+      case 'reply':tell39('reply');break
       case 'seeMatch':$('match38').focus({preventScroll:true});$('match38').scrollIntoView({block:'center'});break
       case 'fork':{
         earlier={id:state.id,picks:answers.slice()}
