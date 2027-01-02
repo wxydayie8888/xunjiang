@@ -99,7 +99,7 @@ def hydrate(dest,source,pins):
         path.parent.mkdir(exist_ok=True,parents=True)
         require(not path.exists(),'Path already exists: '+name)
         if not source: time.sleep(.1)
-        path.write_bytes(verified_bytes(name,pins[name],source,cache=name in legacy))
+        path.write_bytes(verified_bytes(name,pins[name],source,cache=name in legacy or bool(VOICE.fullmatch(name))))
     # Validate the current release before downloading the legacy assets.
     with futures.ThreadPoolExecutor(max_workers=6) as pool:
         for label,files in [('v36',set(pins)-legacy),('media',legacy)]:
