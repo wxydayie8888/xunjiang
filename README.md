@@ -2,12 +2,16 @@
 
 一顶花竹帽从哪里开始编？一片碎瓷怎么开成花？沿着地图找到手艺人，从一件作品读懂一门手艺。
 
-[打开地图](https://wxydayie8888.github.io/xunjiang/)　·　[查名录](https://wxydayie8888.github.io/xunjiang/#view=book)　·　[看作品](https://wxydayie8888.github.io/xunjiang/#view=works)　·　[动手学一课](https://wxydayie8888.github.io/xunjiang/k/1/)　·　[测手艺人格](https://wxydayie8888.github.io/xunjiang/quiz/)
+[寻匠中国](https://wxydayie8888.github.io/xunjiang/)　·　[English edition](https://wxydayie8888.github.io/xunjiang/en/)　·　[焕青计划](https://wxydayie8888.github.io/xunjiang/plan/)　·　[公益推荐官](https://wxydayie8888.github.io/xunjiang/plan/#voices)　·　[打开地图](https://wxydayie8888.github.io/xunjiang/atlas.html)　·　[查名录](https://wxydayie8888.github.io/xunjiang/#view=book)　·　[看作品](https://wxydayie8888.github.io/xunjiang/#view=works)　·　[动手学一课](https://wxydayie8888.github.io/xunjiang/k/1/)　·　[测手艺人格](https://wxydayie8888.github.io/xunjiang/quiz/)
 
 ### 从两位老师开始
 
 - [周美玲 · 吉林长春](https://wxydayie8888.github.io/xunjiang/p/xb228a37a4/)　看钩针花的正反面，找一找花瓣是怎样立起来的。
 - [谭素娟 · 广西环江](https://wxydayie8888.github.io/xunjiang/p/x19893daf3/)　从帽心的五角星出发，沿着竹篾看黑黄相间的纹样。
+
+### The English edition
+
+Explore makers by region or craft in the [directory](https://wxydayie8888.github.io/xunjiang/en/#directory). Meet the [Huanqing ambassadors](https://wxydayie8888.github.io/xunjiang/en/plan/#voices). Source profiles and the application form are available in Chinese.
 
 ### 在手机上找老师、存名片
 
@@ -23,11 +27,11 @@
 
 ### 这份图鉴收录了什么
 
-本版有 472 份档案，包含不同批次和不同依据的资料。拟认定公示、正式认定、培育对象和媒体报道在页面中分开标注。575 条记录涉及作品、产品、工程、合作与参赛等内容，共关联 469 位老师。AI 肖像和技艺示意图的性质见页面说明。作品归属和图片来源以各条标注为准。
+原名录有 472 份档案，包含不同批次和不同依据的资料。拟认定公示、正式认定、培育对象和媒体报道在页面中分开标注。575 条记录涉及作品、产品、工程、合作与参赛等内容，共关联 469 位老师。AI 肖像和技艺示意图的性质见页面说明。作品归属和图片来源以各条标注为准。
 
 ### 运行和维护
 
-本仓库保留公开前端、手艺小课、互动测试、静态资源和构建程序。批量名录、人物肖像、作品图和两篇编辑版主页在发布时从项目公开站按文件清单和 SHA-256 校验后装配。Git 历史中不保存这些完整内容包。提交表单、存储和审核服务在原站运行。分享二维码以正式站为准，项目影片从正式站播放。收藏与最近浏览保存在当前浏览器，两个域名各自独立。
+本仓库保留公开前端、手艺小课、互动测试、静态资源和构建程序。批量名录、人物肖像、作品图和两篇编辑版主页在发布时从项目公开站按文件清单和 SHA-256 校验后装配。Git 历史中不保存这些完整内容包。第 36 版从已公开页面按清单校验双语页面与图鉴资源。公开名录还会向正式站读取当前已公开的投稿摘要。此请求不带登录凭据，不写入浏览器持久存储。接口不可用时只显示原名录。提交表单、存储和审核服务在原站运行。分享二维码以正式站为准，项目影片从正式站播放。收藏与最近浏览保存在当前浏览器，两个域名各自独立。
 
 使用 Python 3.11 或更新版本、Node.js 和 curl，每次构建选一个空的新路径。
 

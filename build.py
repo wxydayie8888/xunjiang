@@ -23,56 +23,92 @@ ALLOWED=re.compile(r'(?:(?:(?:quiz/img|weave|look)/)?[\w-]+\.(?:avif|webp|jpg|pn
 def require(ok, message):
     if not ok: raise ValueError(message)
 
-def verified_bytes(name,digest,source):
-    require(ALLOWED.fullmatch(name) and re.fullmatch('[0-9a-f]{64}',digest),'Unexpected file '+name)
+MIRROR='https://wxydayie8888.github.io/xunjiang/'
+STORY_FILES={'p/'+slug+'/index.html' for slug in STORIES}
+# Locked aggregate of the original 855 public image/font hashes. Only identical
+# bytes from the previous Pages build can be used as a cache. All current HTML,
+# JS, CSS, JSON, and atlas resources are fetched from the official origin.
+LEGACY_SHA='d7b892dd291af6d5db659312ae91560bf32a428d9bc953ea0d31399af5dcac15'
+ENTRY={'index.html','atlas.html','plan/index.html','en/index.html','en/plan/index.html'}
+CURRENT=ENTRY | STORY_FILES | {'en/en.json','en/enmap.js','en/enmap.css','read36/page.css','read36/page.js'}
+ASSET=re.compile(r'at36/(?:(?:directory|guide|patterns|records)-[a-f0-9]{12}\.js|seal-[a-f0-9]{12}\.svg|design-[a-f0-9]{12}\.css|texture-[a-f0-9]{12}\.webp)')
+
+def verify_set(pins):
+    require(isinstance(pins,dict) and CURRENT<=pins.keys(),'Missing release entries')
+    for k,v in pins.items():
+        require((k in CURRENT or ALLOWED.fullmatch(k) or ASSET.fullmatch(k)) and
+                re.fullmatch('[0-9a-f]{64}',v),'Unexpected file '+k)
+    atlas={k for k in pins if ASSET.fullmatch(k)}
+    require(len(atlas)==18 and all(k.split('-')[1].split('.')[0]==pins[k][:12] for k in atlas),
+            'Unexpected atlas payload')
+    expected={'directory','guide','patterns','records','seal','design','texture'}
+    require({k[5:].split('-')[0] for k in atlas}==expected and
+            sum(k.endswith('.webp') for k in atlas)==12,'Unexpected atlas contents')
+    legacy={k:v for k,v in pins.items() if k not in CURRENT and k not in atlas}
+    require(len(legacy)==855 and hashlib.sha256(json.dumps(legacy,sort_keys=True,
+            separators=(',',':')).encode()).hexdigest()==LEGACY_SHA,'Review the original 855 media assets')
+    return set(legacy)
+
+def verified_bytes(name,digest,source,cache=False):
     if source:
-        file=(source/name)
-        require(not file.is_symlink() and file.resolve().is_relative_to(source),'Outside source')
-        content=file.read_bytes()
+        path=source/name
+        require(not path.is_symlink() and path.resolve().is_relative_to(source),'Outside source')
+        content=path.read_bytes()
     else:
-        path=name.removesuffix('index.html')
-        # A new transfer on every attempt avoids appending a partial response.
-        # Keep the TLS checks, the origin and the expected SHA pinned throughout.
-        command=['curl','-q','--fail','--silent','--show-error','--proto','=https','--compressed',
-                 '--max-filesize','4000000','--connect-timeout','12','--max-time','42']
+        route=name.removesuffix('index.html')
+        cmd=['curl','-q','--fail','--silent','--show-error','--proto','=https','--compressed',
+             '--max-filesize','4000000','--connect-timeout','12','--max-time','42']
+        # Never follow a redirect or supply credentials. Check each response
+        # independently. A cache error or stale file falls back to the origin.
+        content=None
+        if cache:
+            try:
+                response=subprocess.run(cmd+['--connect-timeout','4','--max-time','9',MIRROR+route],
+                                        capture_output=True,timeout=12)
+                if not response.returncode and hashlib.sha256(response.stdout).hexdigest()==digest:
+                    return response.stdout
+            except subprocess.TimeoutExpired:
+                pass
         for attempt in range(5):
             protocol=['--http1.1'] if attempt in (0,1,3) else []
-            result=subprocess.run(command+protocol+[HOST+path],capture_output=True,timeout=50)
+            try:
+                result=subprocess.run(cmd+protocol+[HOST+route],capture_output=True,timeout=50)
+            except subprocess.TimeoutExpired:
+                result=subprocess.CompletedProcess(cmd,28,b'',b'Timeout')
             if not result.returncode:
                 content=result.stdout
                 break
             if result.returncode not in (5,6,7,16,18,28,35,52,55,56,92) and not (
-                     result.returncode==22 and re.search(rb'\b(?:429|50[0-9])\b',result.stderr)):
+                    result.returncode==22 and re.search(rb'\b(?:429|50[0-9])\b',result.stderr)):
                 break
-            if attempt!=4:time.sleep(1.5*(2**attempt))
-        if result.returncode:
-            raise RuntimeError(f"Public asset unavailable ({result.returncode}) for {name}: "+result.stderr.decode(errors='replace')[:135])
+            if attempt<4: time.sleep(1.5*(2**attempt))
+        if content is None:
+            raise RuntimeError(f'Public asset unavailable ({result.returncode}) for {name}: '+
+                               result.stderr.decode(errors='replace')[:135])
     require(hashlib.sha256(content).hexdigest()==digest,'Public version changed for '+name)
     return content
 
 def hydrate(dest,source,pins):
-    # Verify the three approved HTML documents before requesting their static images.
-    pages={k:verified_bytes(k,pins[k],source).decode('utf8')
-           for k in ['index.html']+['p/'+x+'/index.html' for x in STORIES]}
-    pending=sorted(set(pins)-pages.keys())
+    legacy=verify_set(pins)
     def save(name):
-        if not source:time.sleep(.18)
-        content=verified_bytes(name,pins[name],source)
         path=dest/name
         path.parent.mkdir(exist_ok=True,parents=True)
-        require(not path.exists(),'Path already exists')
-        path.write_bytes(content)
-    print('HTML verified. Checking',len(pending),'media files.',flush=True)
-    with futures.ThreadPoolExecutor(max_workers=5)as pool:
-        tasks={pool.submit(save,name):name for name in pending}
-        try:
-            for count,t in enumerate(futures.as_completed(tasks),1):
-                t.result()
-                if count%100==0:print('Verified media:',count,flush=True)
-        except BaseException:
-            for t in tasks:t.cancel()
-            raise
-    return pages
+        require(not path.exists(),'Path already exists: '+name)
+        if not source: time.sleep(.1)
+        path.write_bytes(verified_bytes(name,pins[name],source,cache=name in legacy))
+    # Validate the current release before downloading the legacy assets.
+    with futures.ThreadPoolExecutor(max_workers=6) as pool:
+        for label,files in [('v36',set(pins)-legacy),('media',legacy)]:
+            tasks={pool.submit(save,name):name for name in sorted(files)}
+            try:
+                for count,t in enumerate(futures.as_completed(tasks),1):
+                    t.result()
+                    if count%100==0 or count==len(files):
+                        print('Verified',label,count,flush=True)
+            except BaseException:
+                for t in tasks:t.cancel()
+                raise
+
 
 def extract(home):
     arrays={}
@@ -82,23 +118,6 @@ def extract(home):
         arrays[label]=json.JSONDecoder().raw_decode(home[i:])[0]
     require([len(arrays[k])for k in DATA]==[472,575,5,5],'Review the new public counts')
     return arrays
-
-def compile_home(data):
-    source=ROOT/'src'
-    def part(match):
-        path=(source/match[1]).resolve()
-        require(path.is_relative_to(source) and path.suffix in ('.css','.js'),'Bad include')
-        return path.read_text(encoding='utf-8')
-    template=(source/'index.html').read_text(encoding='utf-8')
-    for _ in range(2):
-        template=re.sub(r'@@INCLUDE:([a-z0-9./-]+)@@',part,template)
-    for label,items in data.items():
-        token='@@'+label+'@@'
-        require(template.count(token)==1,'Check template '+label)
-        raw=json.dumps(items,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-        template=template.replace(token,raw)
-    require('@@INCLUDE:' not in template,'Missing part')
-    return template
 
 def normalize(page):
     # Keep the original public source hash check before any presentation changes.
@@ -115,13 +134,14 @@ def normalize(page):
 
 def build(dest,source):
     pins=json.loads((ROOT/'public-files.json').read_text())
-    require(len(pins)==858,'Check the approved release')
+    verify_set(pins)
     files=list((ROOT/'static').rglob('*'))
     require(not any(f.is_symlink() for f in files),'Unexpected symlink')
     shutil.copytree(ROOT/'static',dest)
-    pages=hydrate(dest,source,pins)
-    data=extract(pages['index.html'])
-    (dest/'index.html').write_text(compile_home(data),encoding='utf8')
+    hydrate(dest,source,pins)
+    bundles=sorted((dest/'at36').glob('*.js'))
+    require(len(bundles)==4,'Review atlas script count')
+    data=extract('\n'.join(f.read_text(encoding='utf8') for f in bundles))
     (dest/'.nojekyll').touch()
     people={p['id']:p for p in data['PEOPLE']}
     works={w['id']:w for w in data['WORKS']}
@@ -151,7 +171,8 @@ def build(dest,source):
         require(re.fullmatch('x[0-9a-f]{9}',pid),'Invalid slug')
         rel='p/'+pid
         if pid in STORIES:
-            write(rel,normalize(pages[rel+'/index.html']))
+            f=dest/rel/'index.html'
+            f.write_text(normalize(f.read_text(encoding='utf8')),encoding='utf8')
         else:
             intro(rel,p['name']+' · '+(p['craft'] or p['category']),p['province']+' · '+p['label']+'　'+p['intro'],'person='+pid)
         if pid in authors:
