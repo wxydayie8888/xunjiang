@@ -45,7 +45,7 @@ def verify(site):
         else:
             require(hashlib.sha256((site/name).read_bytes()).hexdigest()==digest,'Changed release file '+name)
     htmls=list(site.rglob('*.html'))
-    require(len(htmls)==1531,'unexpected page count: '+str(len(htmls)))
+    require(len(htmls)==1532 and (site/'cooperate/index.html').is_file(),'unexpected page count: '+str(len(htmls)))
     require(not (site/'gongjiang').exists(),'intake belongs on the original server')
     home=(site/'index.html').read_text()
     atlas=(site/'atlas.html').read_text()

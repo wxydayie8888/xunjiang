@@ -454,6 +454,54 @@ dialog::backdrop{background:#031212e6}
 /* Keep the preview visible until the full image is ready. */
 #photo{width:min(100%,calc((100vh - 170px) * 2 / 3));width:min(100%,calc((100dvh - 170px) * 2 / 3));aspect-ratio:2/3;background-position:center;background-repeat:no-repeat;background-size:contain}
 #photo img{width:100%;height:100%}
+
+/* Lantern walk / the scene you leave behind remains in the next frame. */
+.trail38{position:absolute;inset:auto 0 0;z-index:2;padding:9% 6vw 5.3%;text-align:center;color:#fff2cb;font:500 clamp(15px,1.48vw,24px)/1.5 var(--song);letter-spacing:.04em;background:linear-gradient(transparent,#001c1c8f 38%,#001c1c9c 62%,#001c1c11);text-shadow:0 1px 6px #00221c}
+.trail38::before{content:'◆';font-size:.6em;color:var(--gold);margin-right:12px;vertical-align:.15em}
+.scene{mask-image:linear-gradient(black 91%,transparent)}
+.trail38.done{color:#fff6dc}
+.friends38,.repeat38,.compare38{border-block-start:1px solid #946c3f55;margin:21px 0 0;padding:14px 0 0;font:400 16px/1.7 var(--song);width:100%;text-align:left}
+.friends38 .minor,.compare38 small,.repeat38 p,.compare38 li p{font:400 14px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted)}
+.friends38 .minor{display:block}
+.friends38 button,.repeat38 button,.compare38 button,.compare38 a,.compare38 summary{font:600 18px/1.5 var(--song);color:var(--rust);cursor:pointer;min-height:44px;padding:8px 0}
+.friends38 button,.repeat38 button,.compare38 a{display:inline-flex;align-items:center;gap:10px}
+.repeat38 button+button{font-size:15px;margin-left:1em}
+#reply38,#invite38{font-size:14px;overflow-wrap:anywhere}
+.compare38{max-width:min(88%,725px);margin:12px auto 36px;padding-top:30px}
+.compare38 .overline{font-size:14px}
+.compare38 h2{font:600 clamp(24px,3vw,36px)/1.5 var(--song);margin:.45em 0}
+.compare38>p{font:400 clamp(16px,1.5vw,20px)/1.75 var(--song);margin-bottom:12px}
+.compare38 ol{padding:0;list-style:none}
+.compare38 li{padding:14px 0;border-top:1px dotted #8e693f66}
+.compare38 em{font:400 13px/1.9 system-ui,sans-serif;float:right;color:var(--rust)}
+.compare38 .action38{display:flex;gap:10px 23px;align-items:center;flex-wrap:wrap}
+.compare38 .action38 a{font-size:15px}
+.compare38 .action38 button{border-bottom:1px solid #b0583150}
+.compare38 small{display:block;margin-top:10px}
+.inv38{margin-bottom:5px;font:400 15px/1.7 var(--song);color:var(--muted)}
+.pairJump{display:block;margin:12px 0;color:var(--rust);font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+@media(min-width:851px){.trail38{padding:68px 7vw clamp(28px,5svh,65px)}.progress{margin-top:clamp(15px,3svh,40px)}}
+@media(max-width:850px){
+ .trail38{padding:40px 5vw 7%;font-size:clamp(14px,3.92vw,18px);letter-spacing:0}
+ .scene{height:min(38svh,80vw)}
+ .progress{margin-top:10px}
+ .friends38,.repeat38{order:2;text-align:center;margin-top:16px}
+ .friends38 button,.repeat38 button{font-size:17px}
+ .compare38 .action38{gap:3px 15px}
+ .compare38 .action38 button{font-size:16px}
+ .compare38 .action38 a{font-size:14px}
+ .pairJump{order:0;min-height:42px;line-height:42px;margin:8px 0 0}
+ .repeat38 p,.friends38 .minor{font-size:13px}
+}
+@media(max-width:850px) and (max-height:740px){
+ .scene{height:32svh}
+ .chapter h1{font-size:clamp(19px,5.4vw,23px);margin-top:7px}
+ .choice{min-height:47px;padding:10px 0}
+ .choices{margin-top:6px}
+ .trail38{font-size:14px;padding-inline:4%;padding-bottom:6%}
+}
+@media(max-width:350px){.compare38 .action38{gap:0 9px}.compare38 .action38 button,.compare38 .action38 a{font-size:14px}.compare38 em{font-size:12px}.trail38::before{margin-right:5px}.controls{gap:15px}}
+
 </style>
 </head>
 <body>
@@ -719,6 +767,117 @@ dialog::backdrop{background:#031212e6}
   const pic = (i, ext='webp') => src('img/'+i+'.'+ext)
   const arrow = '<i class="arrow" aria-hidden="true"></i>'
   const warm = path => { const img=new Image(); img.decoding='async'; img.src=src(path) }
+  // The score and poster set stay compatible with the original eight scenes.
+  // The available material, repair, and closing gift depend on earlier moves.
+  const branches={
+    1:{from:0,ways:[
+      ['山茶的花瓣开始打卷了。怎么把它留在白纸灯上？',
+       ['照外婆窗格的样子，绣一圈花边','沿着花瓣扎小孔，让光透出来','拿花瓣比色，试一抹橘红'],
+       ['针脚围成一扇窗，花就开在窗前。','一排针眼透出光，掌心开了朵花。','橘红晕开，白纸上多了一朵晚霞。']],
+      ['纸灯上留下一圈水印。你想把它变成什么？',
+       ['用线描出外婆家窗边的雨帘','沿水印扎一圈透光的小孔','趁纸还湿，让橘红顺水洇开'],
+       ['灯一晃，绣出的雨帘也跟着颤。','光从小孔里落下，像水车甩出的水珠。','颜色随着水印走，灯里有了日落。']],
+      ['摊主递来一盏白纸灯。怎么把麻雀也带去灯会？',
+       ['把小脚印绣在外婆的窗格旁','沿着翅膀的轮廓扎出小孔','调些橘红，点在麻雀的胸口'],
+       ['窗边两串小脚印，像它刚刚来过。','灯一转，墙上掠过一双发光的翅膀。','橘红点在白纸上，麻雀有了暖意。']]
+    ]},
+    3:{from:1,ways:[
+      ['风吹破了灯，绣线垂下来。怎么救这道绣边？',
+       ['把线打成活结，留一道风口','绣两颗红柿子，缝拢裂口','沿绣线剪出一扇能推开的窗'],
+       ['一松一紧，绣边成了会喘气的风口。','两颗柿子挨着，你的灯又圆了。','手指一推，纸窗里透出一方光。']],
+      ['风把灯上的小孔扯成一道缝。你打算怎样补？',
+       ['用细篾穿起小孔，弯成透风的弧','贴两颗红柿子，借小孔做花萼','把小孔连起来，剪成城门'],
+       ['篾条撑开一道弧，风从下面钻过去。','小孔成了柿蒂，来往的人都说吉利。','灯里有座城，还给赶夜路的人留了门。']],
+      ['橘红灯面被风扯开，颜料还没干。你怎么办？',
+       ['用篾条隔开湿纸，两边松松系住','蘸点橘红，在补纸上印两枚柿子','沿橘红边剪出一座小城门'],
+       ['篾条把两面纸撑开，颜色没沾到一起。','指尖轻轻一按，补纸上多了两枚柿子。','灯一亮，城门像被晚霞描了边。']]
+    ]},
+    7:{from:2,ways:[
+      ['孩子把会摆尾的鱼灯送回桥头。给明年的灯会留什么？',
+       ['用糖纸剪一片亮闪闪的鱼鳍','给提灯的小手缝个软布护套','画下鱼尾活扣的穿法，教后来人'],
+       ['糖纸鱼鳍迎着灯火，一闪一闪。','软布包住手柄，明年可以再走远一点。','活扣留在纸上，明年又有一群鱼会游。']],
+      ['桥头的水洼映着鱼灯。明年再来，你会留什么？',
+       ['折朵糖纸莲花，让鱼有伴','给孩子做一根能调长短的灯柄','画一条经过每个水洼的游灯路线'],
+       ['糖纸莲花在水面上陪着小鱼。','孩子长高一截，灯柄也能长一截。','绕过三处水洼，镇里多了一条鱼游的河。']],
+      ['白墙前的鱼戏散场了。给明年的小演员留什么？',
+       ['剪条糖纸小鱼，当下一场的主角','给小演员缝一只护手的布套','画出每个人的站位，留个空位给新人'],
+       ['薄薄一片糖纸，投在墙上的鱼有半人高。','收针的线头藏在布里，不会扎着小手。','台前留了个空位，下一位小演员可以随时上场。']]
+    ]}
+  }
+  const after=[
+    ['卖花人看见你，又从篮里挑出一朵山茶。','风带来一阵水花，扑在新领的白灯上。','你顺手描下了墙上的那只麻雀。'],
+    [],
+    ['活扣松开半寸，鱼尾跟着脚步摇起来。','孩子往前挪了半步，水洼里的鱼也向前游。','灯离墙远了些，小鱼一下长成了大鱼。'],
+    [],
+    ['壶嘴虽然歪，水却刚好落在杯子正中。','两条鱼，一条向里迎客，一条朝外送行。','空椅子旁有张小纸条，留给晚归的徒弟。'],
+    ['灯光收细，台下的孩子也看清了那滴泪。','孩子们唱完最后半句，木偶朝台下鞠了一躬。','试到第三根线，木偶终于点了头。'],
+    ['掌心的浅痕，和灯上的篾条一样宽。','按下快门，月亮成了街上最高的一盏灯。','后来翻照片，你还听得见那阵笑声。']
+  ]
+  const branchAt=(i,a)=>branches[i]?.ways[a[branches[i].from]]
+  function frame(i,a){
+    const variation=branchAt(i,a)
+    return variation?{scene:questions[i].scene,title:variation[0],options:variation[1]}:questions[i]
+  }
+  const ripple=(i,a)=>(branchAt(i,a)?.[2]||after[i])[a[i]]
+  const trail=(a)=>a.join('')
+  const parseWalk=()=>/^#walk=([012]{8})$/.exec(location.hash)?.[1].split('').map(Number)
+  function parseMeeting(){
+    const m=/^#meet=([012]{8})\.([012]{8})$/.exec(location.hash)
+    return m&&m.slice(1).map(x=>x.split('').map(Number))
+  }
+  let walk=null,meeting=null,earlier=null
+  function compare(both){
+    const [left,right]=both
+    const same=[],diff=[],diverged=[]
+    for(let i=0;i<8;i++){
+      const group=branchAt(i,left)!==branchAt(i,right)?diverged:left[i]===right[i]?same:diff
+      group.push(i)
+    }
+    const line=i=>frame(i,left).options[left[i]]
+    const summary=same.length?'都选了「'+line(same[0])+'」。':'一路上，你们替彼此多看了一种可能。'
+    const changes=diverged.length?'另有 '+diverged.length+' 幕，你们走进了不同的故事，分开看。':''
+    return `<section class="compare38" aria-labelledby="match38">
+      <span class="overline">两盏灯　·　同行手记</span>
+      <h2 tabindex="-1" id="match38">${same.length+diff.length} 幕同题，${same.length?'有 '+same.length+' 幕不约而同':'两人全选了不同的路'}</h2>
+      <p>${summary}${changes}</p>
+      <details><summary>翻看两个人的八幕选择</summary><ol>${questions.map((q,i)=>{
+        const l=frame(i,left),r=frame(i,right)
+        return `<li><b>${smallNo(i)}　${q.scene}</b><em>${same.includes(i)?'不约而同':diff.includes(i)?'各有主意':'不同剧情'}</em>
+          <p>${same.includes(i)?'一起':names[score(left).id]+' · 先行'}　${l.options[left[i]]}</p>
+          ${same.includes(i)?'':`<p>${names[score(right).id]} · 赴约　${r.options[right[i]]}</p>`}</li>`
+      }).join('')}</ol></details>
+      <div class="action38">${meeting?'':'<button data-action="reply">复制对照，回给朋友 ↗</button>'}
+      <a href="#">从头逛灯会 ↗</a></div>
+      ${meeting?'':'<small>对照链接含双方八次选择。只想分享画，请复制上面的作品链接。</small>'}
+      <div id="reply38" role="status"></div>
+    </section>`
+  }
+  // Find the shortest replay whose actual reachable outcomes differ.
+  function fork(a){
+    const id=score(a).id
+    for(let n=2;n<=8;n++){
+      const distinct=new Set()
+      for(let j=0;j<3**n;j++){
+        const alt=a.slice(0,8-n).concat(j.toString(3).padStart(n,'0').split('').map(Number))
+        const other=score(alt).id
+        if(other!==id)distinct.add(other)
+      }
+      if(distinct.size)return {n,size:distinct.size}
+    }
+  }
+  function replay(a){
+    const x=fork(a)
+    const note=earlier?(earlier.id===state.id?'换了走法，这回还是「'+names[state.id]+'」。':'上一回是「'+names[earlier.id]+'」，这回换了一门手艺。'):''
+    return `<div class="repeat38"><p>${note}保留前${smallNo(7-x.n)}幕，再走最后${smallNo(x.n-1)}幕，还有 ${x.size} 种别的结局。</p>
+     <button data-action="fork" data-length="${x.n}">从第${smallNo(8-x.n)}幕改写结局 ${arrow}</button>
+     ${earlier?'<button data-action="restore">回看上一次</button>':''}</div>`
+  }
+  function invitation(){
+    return `灯会里，哪一幕我们会不约而同？来走八步，看两个人的选择，领双人海报。\n此链接含我在灯会里的八次选择。\n${url}#walk=${trail(answers)}`
+  }
+  function response(){
+    return `我们一起做出的手艺是《${prints[currentWork][0]}》。来看看咱们在哪一步想到了一起。\n此链接含双方八次选择和双人海报。\n${url}#meet=${trail(walk)}.${trail(answers)}`
+  }
   const guest = () => order.find(id => '#'+codes[id] === location.hash)
   const pairs={
     bb:['一对听风的竹铃','各编一只，交换着挂在窗前。风走过两条街，响起的是同一段节拍。'],
@@ -772,6 +931,7 @@ dialog::backdrop{background:#031212e6}
           <div class="overline"><span class="seal">合</span>${label}</div>
           <${tag} id="workName" tabindex="-1">${title}</${tag}>
           <h2>${object}</h2>
+          ${(walk||meeting)?'<button class="pairJump" data-action="seeMatch">两人哪几幕选得一样？ ↓</button>':''}
           <p class="duetStory">${story}</p>
           <div class="duetTools"><button class="save" data-action="pair">保存双人海报${arrow}</button>
             <button class="copy" data-action="paircopy">复制作品链接</button></div>
@@ -797,12 +957,15 @@ dialog::backdrop{background:#031212e6}
     if(el.complete){if(el.naturalWidth)prepare();else el.onerror()}
   }
   function openPage(focus=false){
-    sender=guest()
-    currentWork=sharedWork()
+    earlier=null
+    walk=parseWalk()
+    meeting=parseMeeting()
+    sender=walk?score(walk).id:guest()
+    currentWork=meeting?pairKey(...meeting.map(a=>score(a).id)):sharedWork()
     pending=false
     if(!currentWork){start(focus);return}
     state=null
-    show('result',`<div class="result">${showWork(currentWork,true)}</div>`,focus)
+    show('result',`<div class="result">${showWork(currentWork,true)}${meeting?compare(meeting):''}</div>`,focus)
     pairFallback()
   }
   function otherPerson(id){
@@ -811,7 +974,7 @@ dialog::backdrop{background:#031212e6}
       <div>${order.map(who=>`<a href="#${pairKey(id,who)}">${names[who]}<span>${types[who].craft}　↗</span></a>`).join('')}</div></details>`
   }
   let answers=[], index=0, pending=false, mode='', state=null, sender=guest(), tick=0
-  const storageKey=()=> 'xj-persona-v1-'+(sender||'solo')
+  const storageKey=()=> walk?'xj-persona-walk38-'+trail(walk):'xj-persona-v1-'+(sender||'solo')
   function read() {
     try {
       const a=JSON.parse(sessionStorage.getItem(storageKey()))
@@ -862,7 +1025,7 @@ dialog::backdrop{background:#031212e6}
     state=null
     answers=read()
     const completed=answers.length===8
-    const hint=sender?`<p class="invite">「${names[sender]}」邀你同行<br>走完八幕，领你们的双人海报。</p>`:`<p class="lead">若在山里住上一年，<br>你会跟哪位师傅学手艺？</p>`
+    const hint=walk?'<p class="invite">朋友邀你同逛一场灯会。<br>等你选完，再揭晓哪几幕想到了一起。</p>':sender?`<p class="invite">「${names[sender]}」邀你同行<br>走完八幕，领你们的双人海报。</p>`:`<p class="lead">若在山里住上一年，<br>你会跟哪位师傅学手艺？</p>`
     show('start',`<section class="intro">
       <div class="landscape"><picture>
       <source media="(max-aspect-ratio: 1/1)" srcset="${pic('mobilecover')}">
@@ -874,15 +1037,15 @@ dialog::backdrop{background:#031212e6}
         <button class="go" data-action="go">${lamp()}<span>${completed?'看我的海报':answers.length?'接着赶灯会':'提灯入镇'}${arrow}</span></button>
         ${answers.length?'<button class="textBtn" data-action="again">重新开始</button>':''}
        </div>
-       <p class="minor">八幕故事　约一分钟　领一张手艺海报</p>
+       <p class="minor">八幕故事　六种手艺　约一分钟</p>
       </div>
     </section>`,focus)
     requestScene(0)
   }
   function ask(){
-    const q=questions[index]
+    const q=frame(index,answers)
     show('question', `<section class="journey">
-      <figure class="scene"><img fetchpriority="high" src="${pic('s'+index)}" alt="${sceneAlt[index]}"></figure>
+      <figure class="scene"><img fetchpriority="high" src="${pic('s'+index)}" alt="${sceneAlt[index]}"><figcaption class="trail38" id="trail38" role="status">${index?ripple(index-1,answers):'记住你停下的地方，它会改变下一幕。'}</figcaption></figure>
       <div class="act">
         <div class="chapter">
           <div class="overline"><span class="seal">${'壹贰叁肆伍陆柒捌'[index]}</span><span>${q.scene.replace(' · ','　')}</span></div>
@@ -904,8 +1067,11 @@ dialog::backdrop{background:#031212e6}
   function choose(n){
     if(pending||mode!=='question')return
     pending=true
-    answers[index]=n
+    answers=answers.slice(0,index)
+    answers.push(n)
     keep()
+    $('trail38').textContent=ripple(index,answers)
+    $('trail38').classList.add('done')
     app.querySelectorAll('.choice').forEach((el,i)=>{
       el.classList.toggle('chosen',i===n)
       el.setAttribute('aria-pressed',String(i===n))
@@ -922,19 +1088,21 @@ dialog::backdrop{background:#031212e6}
     const {id,second,evidence,moments}=state
     const person=types[id], name=names[id]
     currentWork=sender ? pairKey(sender,id) : null
-    const pair=currentWork ? showWork(currentWork) : ''
-    const memory=evidence.map((line,k)=>`<figure class="echo"><img alt="${sceneAlt[moments[k]]}" src="${pic('s'+moments[k])}" loading="lazy"><figcaption><span>第${smallNo(moments[k])}幕　${questions[moments[k]].scene}</span><p>${line}</p></figcaption></figure>`).join('')
+    const pair=currentWork ? showWork(currentWork)+(walk?compare([walk,answers]):'') : ''
+    const memory=evidence.map((line,k)=>`<figure class="echo"><img alt="${sceneAlt[moments[k]]}" src="${pic('s'+moments[k])}" loading="lazy"><figcaption><span>第${smallNo(moments[k])}幕　${questions[moments[k]].scene}</span><p>${branchAt(moments[k],answers)?ripple(moments[k],answers):line}</p></figcaption></figure>`).join('')
     show('result',`<section class="result">${pair}
       <div class="ending" id="mine">
         <div class="artwork"><button class="poster" data-action="poster" aria-label="查看并保存${name}原图"><img src="${pic(id)}" alt="${name} · ${verses[id]}" width="540" height="810"></button></div>
         <div class="introSummary">
          <div class="overline"><span class="seal">${person.craft}</span>你的手艺人格</div>
          <h1 tabindex="-1">${name}</h1>
-         <p class="traits">${person.traits.join('　·　')}</p>
+         <p class="traits">${person.traits.join('　·　')}</p><p class="inv38">${ripple(7,answers)}</p>
          <p class="prose">${person.portrait}</p>
          <div class="controls"><button class="save" data-action="poster">保存我的海报${arrow}</button><button class="copy" data-action="invite">复制邀请语</button></div>
          <p class="faint">朋友扫这张图答完八题，就能领到你们的双人海报。</p>
          <div id="copied" role="status"></div>
+         <div class="friends38"><button data-action="challenge">邀朋友走同一场灯会 ${arrow}</button><span class="minor">复制含八次选择的链接，朋友答完能对照两人的走法。只想分享类型，选「复制邀请语」。</span><div id="invite38" role="status"></div></div>
+         ${replay(answers)}
          ${sender?'':otherPerson(id)}
         </div>
       </div>
@@ -953,8 +1121,9 @@ dialog::backdrop{background:#031212e6}
          </a>
          <div class="after"><a href="${site('p/'+person.personId+'/')}">认识这位师傅 ↗</a>${person.lesson?`<a href="${site('k/'+person.lesson+'/')}">试试${person.craft}小课 ↗</a>`:''}</div>
        </div>
-       <div class="farewell"><div><button data-action="again">再赴一次灯会</button><a href="${site('')}">回到手艺地图 ↗</a></div>
-         <p class="credits">插画与海报为艺术想象，测试仅供趣味探索。<br>工匠资料与作品来自寻匠中国。<br>答案只在当前页面暂存，分享只带手艺类型。</p>
+       <div class="farewell"><div><button data-action="again">重选桥头的第一幕</button><a href="${site('')}">回到手艺地图 ↗</a></div>
+         <div><a href="/xunjiang/cooperate/?from=quiz">邀请工匠来做一场手艺活动 ↗</a></div>
+         <p class="credits">插画与海报为艺术想象，测试仅供趣味探索。<br>工匠资料与作品来自寻匠中国。<br>答案在本次浏览中暂存。海报只带手艺类型，同游和对照链接含选择记录。</p>
        </div>
       </article></section>`)
     app.querySelector('.poster img').onerror=function(){this.onerror=null;this.src=pic(id,'jpg')}
@@ -965,8 +1134,9 @@ dialog::backdrop{background:#031212e6}
     const id=state.id
     return `我在寻匠中国测出来是「${names[id]}」。${verses[id]}\n\n想知道咱俩能一起做出什么？来赶一场灯会，领咱俩的双人海报。\n${url}#${codes[id]}`
   }
-  async function copy(pair=false){
-    const msg=$(pair?'pairCopied':'copied'), text=pair?workText(currentWork):inviteText()
+  async function copy(pair=false,kind=''){
+    const msg=$(kind==='reply'?'reply38':kind==='challenge'?'invite38':pair?'pairCopied':'copied')
+    const text=kind==='reply'?response():kind==='challenge'?invitation():pair?workText(currentWork):inviteText()
     let ok=false
     try{await navigator.clipboard.writeText(text);ok=true}catch{}
     if(!ok){
@@ -978,6 +1148,7 @@ dialog::backdrop{background:#031212e6}
       try{ok=document.execCommand('copy')}catch{}
       if(!ok){msg.prepend('请长按下方文字复制');return}
     }
+    if(kind){msg.textContent=kind==='reply'?'对照链接已复制，含双方选择和双人海报。':'同游邀请已复制，含你这局的八次选择。';return}
     msg.textContent=pair?'已复制。发给朋友，打开就能保存这张双人海报。':'已复制文案和邀请链接，可和海报一起发给朋友。'
   }
   function close(){
@@ -1068,7 +1239,21 @@ dialog::backdrop{background:#031212e6}
     switch(btn.dataset.action){
       case 'go': index=answers.length; if(index===8)finish();else ask();break
       case 'back': if(index===0)start(true);else{index--;ask()}break
-      case 'again': answers=[];index=0;keep();ask();break
+      case 'again': earlier=null;answers=[];index=0;keep();ask();break
+      case 'challenge':copy(false,'challenge');break
+      case 'reply':copy(false,'reply');break
+      case 'seeMatch':$('match38').focus({preventScroll:true});$('match38').scrollIntoView({block:'center'});break
+      case 'fork':{
+        earlier={id:state.id,picks:answers.slice()}
+        index=8-Number(btn.dataset.length)
+        answers=answers.slice(0,index);keep();ask();break
+      }
+      case 'restore':{
+        if(!earlier)break
+        const last=earlier.picks
+        earlier={id:state.id,picks:answers.slice()}
+        answers=last;keep();finish();break
+      }
       case 'pair':poster(true);break
       case 'paircopy':copy(true);break
       case 'mine':
