@@ -33,10 +33,11 @@ ENTRY={'index.html','atlas.html','plan/index.html','en/index.html','en/plan/inde
 CURRENT=ENTRY | STORY_FILES | {'en/en.json','en/enmap.js','en/enmap.css','read36/page.css','read36/page.js'}
 ASSET=re.compile(r'at36/(?:(?:directory|guide|patterns|records)-[a-f0-9]{12}\.js|seal-[a-f0-9]{12}\.svg|design-[a-f0-9]{12}\.css|texture-[a-f0-9]{12}\.webp)')
 
+VOICE=re.compile(r'read36/voice41-([0-9a-f]{12})[.](?:webp|css)')
 def verify_set(pins):
     require(isinstance(pins,dict) and CURRENT<=pins.keys(),'Missing release entries')
     for k,v in pins.items():
-        require((k in CURRENT or ALLOWED.fullmatch(k) or ASSET.fullmatch(k)) and
+        require((k in CURRENT or ALLOWED.fullmatch(k) or ASSET.fullmatch(k) or VOICE.fullmatch(k)) and
                 re.fullmatch('[0-9a-f]{64}',v),'Unexpected file '+k)
     atlas={k for k in pins if ASSET.fullmatch(k)}
     require(len(atlas)==18 and all(k.split('-')[1].split('.')[0]==pins[k][:12] for k in atlas),
@@ -44,7 +45,10 @@ def verify_set(pins):
     expected={'directory','guide','patterns','records','seal','design','texture'}
     require({k[5:].split('-')[0] for k in atlas}==expected and
             sum(k.endswith('.webp') for k in atlas)==12,'Unexpected atlas contents')
-    legacy={k:v for k,v in pins.items() if k not in CURRENT and k not in atlas}
+    plates={k for k in pins if VOICE.fullmatch(k)}
+    require(len(plates)==83 and sum(k.endswith('.webp') for k in plates)==82 and
+            all(VOICE.fullmatch(k)[1]==pins[k][:12] for k in plates),'Unexpected Huanqing artwork')
+    legacy={k:v for k,v in pins.items() if k not in CURRENT and k not in atlas and k not in plates}
     require(len(legacy)==855 and hashlib.sha256(json.dumps(legacy,sort_keys=True,
             separators=(',',':')).encode()).hexdigest()==LEGACY_SHA,'Review the original 855 media assets')
     return set(legacy)
